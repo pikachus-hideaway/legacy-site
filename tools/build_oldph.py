@@ -162,6 +162,11 @@ NOTE = ('<div style="position:fixed;right:6px;bottom:6px;z-index:99;font:11px Ve
 EXTRA_CSS = '<style>img.lost{border:0}img.lost:not([width]){max-width:48px}</style>'
 
 top = open(os.path.join(SRC, 'top.txt'), encoding='utf-8').read()
+# 2026: make the Pokemon Advanced episode write-ups easy to find from every page
+top = top.replace('Episode Guide</a>', 'Episode Guide</a><br>\n        <a href="episodeguide-6.html#writeups">Advanced Synopses</a>', 1)
+WRITEUPS = [('sum324.html', 'Pros and Con Artists!'), ('sum326.html', 'Cheer Pressure!'), ('sum327.html', 'Game Winning Assist!'),
+            ('sum328.html', 'Fight for the Meteorite!'), ('sum329.html', 'Poetry Commotion!'), ('sum331.html', 'Going for a Spinda!'),
+            ('sum332.html', 'All Torkoal, No Play!'), ('sum376.html', 'Vanity Affair!')]
 bottom = open(os.path.join(SRC, 'bottom.txt'), encoding='utf-8').read().strip()
 INC_TOP = re.compile(r'<!--#include\s+virtual="top\.txt"\s*-->|<\?php\s+include\(\s*[\'"]SSI/header\.txt[\'"]\s*\);?\s*\?>', re.I)
 INC_BOT = re.compile(r'<!--#include\s+virtual="bottom\.txt"\s*-->|<\?php\s+include\(\s*[\'"]SSI/footer\.txt[\'"]\s*\);?\s*\?>', re.I)
@@ -178,6 +183,21 @@ for k, (f, out) in pages.items():
     if '<?' in s.replace('<?xml', ''):
         print('php left in', f)
     s = clean(s, f)
+    if out.startswith('episodeguide-'):
+        # 2026: the 2007 site only linked season 1 from the menu; add links to every season
+        seasons = ['Indigo League', 'Orange Islands', 'Johto Journeys', 'Johto League Champions',
+                   'Master Quest', 'Pokemon Advanced', 'Battle Frontier', 'Chronicles']
+        bar = '<p align="center" style="font-size:11px;line-height:1.8">' + ' | '.join(
+            ('<b>%s</b>' % n) if out == 'episodeguide-%d.html' % (i + 1) else
+            '<a href="episodeguide-%d.html">%s</a>' % (i + 1, n) for i, n in enumerate(seasons)) + '</p>'
+        s, k = re.subn(r'(<P class=title align=center>Episode Guide</P>)', lambda m: m.group(1) + '\n' + bar, s, count=1, flags=re.I)
+        if not k:
+            print('WARNING: no Episode Guide title in', out)
+        if out == 'episodeguide-6.html':
+            box = ('<div id="writeups" style="border:1px dashed #418ADD;padding:6px 10px;margin:8px 20px">'
+                   '<p class="title" align="center"><b>My Episode Synopses</b></p><ul>' +
+                   ''.join('<li><a href="%s">%s</a></li>' % w for w in WRITEUPS) + '</ul></div>')
+            s = s.replace(bar, bar + box, 1)
     s = re.sub(r'(<head[^>]*>)', r'\1<meta charset="utf-8">' + EXTRA_CSS, s, count=1, flags=re.I)
     if '<head' not in s.lower():
         s = '<meta charset="utf-8">' + EXTRA_CSS + s
