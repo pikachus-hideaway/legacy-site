@@ -137,8 +137,6 @@ def fix_css(css, page):
 
 
 def clean(doc, page):
-    # dead third-party scripts (counters, saybox, ads)
-    doc = re.sub(r'<script[^>]*src\s*=\s*["\']?https?://[^>]*>\s*</script>', '', doc, flags=re.I | re.S)
     doc = re.sub(r'cursor\s*:\s*url\([^)]*\)\s*;?', '', doc, flags=re.I)
     # style blocks
     doc = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + fix_css(m.group(2), page) + m.group(3), doc, flags=re.I | re.S)
@@ -146,6 +144,8 @@ def clean(doc, page):
     doc = re.sub(r'style\s*=\s*"([^"]*url\([^"]*)"', lambda m: 'style="' + fix_css(m.group(1), page) + '"', doc, flags=re.I)
     # tags
     doc = re.sub(r'<(?:a|img|area|link|body|td|table|tr|input|script|iframe|embed|frame)\b[^>]*>', lambda m: fix_tag(m.group(0), page), doc, flags=re.I | re.S)
+    # dead third-party scripts (counters, saybox, ads); our own scripts were relinked above
+    doc = re.sub(r'<script[^>]*src\s*=\s*["\']?https?://[^>]*>\s*</script>', '', doc, flags=re.I | re.S)
     doc = re.sub(r'<script[^>]*placeholder-lost\.svg[^>]*>\s*</script>', '', doc, flags=re.I)
     # e-mail addresses in text
     n = len(EMAIL.findall(doc))
@@ -187,8 +187,16 @@ for k, (f, out) in pages.items():
 for f in ['pichu.css', 'pika.css', 'plasma.css']:
     css = open(os.path.join(SRC, f), encoding='utf-8').read()
     css = fix_css(css, f).replace('url(images/', 'url(../images/').replace('url(layout/', 'url(')
+    if f == 'pika.css':
+        # Ocean Blue v3's banner and background were on Photobucket under the same names as
+        # Cute Electric's. Its banner survives locally as banner2.gif; its background tile is
+        # rebuilt from the banner's bottom row (that's how the other layouts' tiles were made).
+        css = css.replace('../images/banner.gif', '../images/banner2.gif').replace('../images/bg.gif', '../images/bg-oceanblue.gif')
     open(os.path.join(OUT, 'layout', f), 'w', encoding='utf-8').write(css)
-shutil.copy(os.path.join(SRC, 'styleswitcher.js'), OUT + '/layout/styleswitcher.js')
+EXTRAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'oldph-extras')
+# 2026 rewrite of the 2006 style switcher so it works in modern browsers
+shutil.copy(os.path.join(EXTRAS, 'styleswitcher.js'), OUT + '/layout/styleswitcher.js')
+shutil.copy(os.path.join(EXTRAS, 'bg-oceanblue.gif'), OUT + '/images/bg-oceanblue.gif')
 
 SIMPLE = ('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Pikachu\'s Hideaway</title>'
           '<link rel="stylesheet" href="layout/pichu.css"></head><body style="padding:40px;font:13px Verdana">'

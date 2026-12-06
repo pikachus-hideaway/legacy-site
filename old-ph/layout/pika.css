@@ -5,7 +5,7 @@ A:active {font-family: verdana; text-decoration: none; color: white;}
 A:hover {font-family: verdana; text-decoration: none; color: white;}
 A.sp:link, A.sp:visted, A.sp:active {color: white; }
 body {background-color: #FFFFFF;
-background-image: url(../images/bg.gif);
+background-image: url(../images/bg-oceanblue.gif);
 scrollbar-arrow-color: #D2E7FE;
 scrollbar-darkshadow-color: #AAD1FC;
 scrollbar-track-color: #AAD1FC;
@@ -34,7 +34,7 @@ font-size:25px;
 font-family:Vladimir Script, Kristen ITC;
 }
 #bannerimg {
-background-image: url(../images/banner.gif);
+background-image: url(../images/banner2.gif);
 top: 0px;
 left: 0px; 
 width: 700px; 

@@ -1,88 +1,46 @@
-function setActiveStyleSheet(title) {
-  var i, a, main;
-  for(i=0; (a = document.getElementsByTagName("link")[i]); i++) {
-    if(a.getAttribute("rel").indexOf("style") != -1 && a.getAttribute("title")) {
-      a.disabled = true;
-      if(a.getAttribute("title") == title) a.disabled = false;
-    }
+/* Style switcher for the old Pikachu's Hideaway.
+   Same idea as the 2006 original (setActiveStyleSheet('nav1'/'nav2'/'nav3')),
+   updated in 2026 so it works in modern browsers: the chosen alternate
+   stylesheet is switched to rel="stylesheet" (browsers don't reliably load
+   an alternate sheet just because it's enabled), and the choice is kept in
+   localStorage, with the old cookie as a fallback. */
+function themeLinks() {
+  var out = [], links = document.getElementsByTagName("link");
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i], rel = (a.getAttribute("rel") || "").toLowerCase();
+    if (rel.indexOf("style") != -1 && a.getAttribute("title")) out.push(a);
   }
+  return out;
+}
+
+function setActiveStyleSheet(title) {
+  var links = themeLinks(), found = false;
+  for (var i = 0; i < links.length; i++) if (links[i].getAttribute("title") == title) found = true;
+  if (!found) return;
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i], on = a.getAttribute("title") == title;
+    a.setAttribute("rel", on ? "stylesheet" : "alternate stylesheet");
+    a.disabled = !on;
+  }
+  try { localStorage.setItem("ph-style", title); } catch (e) {}
+  document.cookie = "style=" + title + "; max-age=" + 365 * 24 * 3600 + "; path=/";
 }
 
 function getActiveStyleSheet() {
-  var i, a;
-  for(i=0; (a = document.getElementsByTagName("link")[i]); i++) {
-    if(a.getAttribute("rel").indexOf("style") != -1 && a.getAttribute("title") && !a.disabled) return a.getAttribute("title");
-  }
+  var links = themeLinks();
+  for (var i = 0; i < links.length; i++) if (!links[i].disabled && links[i].getAttribute("rel") == "stylesheet") return links[i].getAttribute("title");
   return null;
-}
-
-function getPreferredStyleSheet() {
-  var i, a;
-  for(i=0; (a = document.getElementsByTagName("link")[i]); i++) {
-    if(a.getAttribute("rel").indexOf("style") != -1
-       && a.getAttribute("rel").indexOf("alt") == -1
-       && a.getAttribute("title")
-       ) return a.getAttribute("title");
-  }
-  return null;
-}
-
-function createCookie(name,value,days) {
-  if (days) {
-    var date = new Date();
-    date.setTime(date.getTime()+(days*24*60*60*1000));
-    var expires = "; expires="+date.toGMTString();
-  }
-  else expires = "";
-  document.cookie = name+"="+value+expires+"; path=/";
 }
 
 function readCookie(name) {
-  var nameEQ = name + "=";
-  var ca = document.cookie.split(';');
-  for(var i=0;i < ca.length;i++) {
-    var c = ca[i];
-    while (c.charAt(0)==' ') c = c.substring(1,c.length);
-    if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
-  }
-  return null;
+  var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+  return m ? m[1] : null;
 }
 
-window.onload = function(e) {
-  var cookie = readCookie("style");
-  var title = cookie ? cookie : getPreferredStyleSheet();
-  setActiveStyleSheet(title);
-}
-
-window.onunload = function(e) {
-  var title = getActiveStyleSheet();
-  createCookie("style", title, 365);
-}
-
-var cookie = readCookie("style");
-var title = cookie ? cookie : getPreferredStyleSheet();
-setActiveStyleSheet(title);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("ph-style"); } catch (e) {}
+  saved = saved || readCookie("style");
+  function apply() { if (saved) setActiveStyleSheet(saved); }
+  if (document.readyState == "loading") document.addEventListener("DOMContentLoaded", apply); else apply();
+})();
