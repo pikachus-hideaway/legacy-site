@@ -179,6 +179,9 @@ def rewrite_url(url, page_src, page_dest, kind):
         frag = re.sub(r'^\?[^#]*', '', frag)
     if not path:
         return url
+    if path.startswith('old-ph/'):
+        # the restored Old PH lives outside SRC: a site-root path, made relative to this page
+        return quote(relpath(path, page_dest)) + frag
     t = resolve_internal(path, page_src)
     if t is None:
         LOG['missing'].setdefault(path, set()).add(page_src)
@@ -328,7 +331,8 @@ MENU = [
     ('Site', [('index.php', 'Splash'), ('index2.php', 'Home'), ('aboutme.php', 'About Me'),
               ('affiliate.php', 'Affiliate'), ('contactme.php', 'Contact Me'), ('credits.php', 'Credits'),
               ('faq.php', 'FAQ'), ('linktous.php', 'Link to Us'), ('myfriendcodes.php', 'My Friend Codes'),
-              ('programs_software_used.php', 'Programs Used'), ('sitehistory.php', 'Site History')]),
+              ('programs_software_used.php', 'Programs Used'), ('sitehistory.php', 'Site History'),
+              ('old-ph/index.html', 'Old PH (2005&ndash;2007)')]),
     ('Pokémon 101', [('aapokemonindex.php', 'Anti-Anti-Pokémon'), ('history.php', 'History'),
                      ('rantsandraves.php', 'Rants and Raves'), ('pokeballs.php', 'The Poké Ball'),
                      ('whatispokemon.php', 'What is Pokémon?')]),
