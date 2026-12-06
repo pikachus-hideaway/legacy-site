@@ -482,26 +482,11 @@ return
       </p>
 
       <p style="text-align: center">
-        <img class="lost" title="This image was hosted elsewhere and is lost" src=
-        "layout/placeholder-lost.svg"><a href="#"
-        onclick="setActiveStyleSheet('nav3'); return false;" style=
-        "text-decoration: none; ">Plasma
-        v5</a><img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border=0>
-       <BR>
-        <img class="lost" title="This image was hosted elsewhere and is lost" src=
-        "layout/placeholder-lost.svg" border=0>
-        <a href="#" onclick=
-        "setActiveStyleSheet('nav2'); return false;" style=
-        "text-decoration: none; ">Cute
-        Electric v4</a><br>
-        <img class="lost" title="This image was hosted elsewhere and is lost" src=
-        "layout/placeholder-lost.svg">
-        <a href="#" onclick=
-        "setActiveStyleSheet('nav1'); return false;" style=
-        "text-decoration: none; ">Ocean
-        Blue v3</a><br>
-
-        <br>
+        <select id="styleswitch" aria-label="Choose a site style" onchange="setActiveStyleSheet(this.value)">
+          <option value="nav3">Plasma v5</option>
+          <option value="nav2" selected>Cute Electric v4</option>
+          <option value="nav1">Ocean Blue v3</option>
+        </select>
       </p>
       <p class="title" align="center">
         <b>Episodes</b>

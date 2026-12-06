@@ -13,7 +13,7 @@ A:hover {font-family: verdana; text-decoration: none; color: white;}
 A.sp:link, A.sp:visted, A.active {color: #FCE5C6; } 
 body {background-color: #FCE5C6;
 background-image: url(../images/pandm_bg.gif);
-background-repeat: repeat-y
+background-repeat: repeat-y;
 scrollbar-arrow-color: #7CBCDC;
 scrollbar-darkshadow-color: #AAD1FC;
 scrollbar-track-color: #AAD1FC;
@@ -95,32 +95,19 @@ A:link#leftnav
 font-family: verdana; text-decoration: none; color: white;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* ---- 2026 readability layer: centred layout, larger text, contrast ---- */
+body {position: relative; margin: 0 auto !important;}
+body, td, p, a, tr {font-size: 13px; line-height: 1.5;}
+body, td {text-align: left;}
+font[size="1"] {font-size: 12px;}
+font[size="2"] {font-size: 13px;}
+font[size="3"] {font-size: 16px;}
+.title {font-size: 13px;}
+a:hover, a:focus {text-decoration: underline !important;}
+#styleswitch {font: 13px verdana, sans-serif; padding: 2px 4px; margin: 4px 0; background: #fff; color: #333; border: 1px solid #7CBCDC; border-radius: 3px; cursor: pointer;}
+/* page is 1000px wide, same as the background tile */
+body {width: 1000px; background-color: #FCE5C6; background-repeat: repeat-y; background-position: 50% 0;}
+body, td {color: #5c3d26;}
+a:link, a:visited {color: #103a4f;}
+#leftnav a:link, #leftnav a:visited {color: #2b1010;}
+a:hover, a:focus, a:active {color: #2b1010;}

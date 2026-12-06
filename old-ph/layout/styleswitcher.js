@@ -3,7 +3,9 @@
    updated in 2026 so it works in modern browsers: the chosen alternate
    stylesheet is switched to rel="stylesheet" (browsers don't reliably load
    an alternate sheet just because it's enabled), and the choice is kept in
-   localStorage, with the old cookie as a fallback. */
+   localStorage, with the old cookie as a fallback. The style links were
+   later replaced by a dropdown (#styleswitch) that calls
+   setActiveStyleSheet() on change. */
 function themeLinks() {
   var out = [], links = document.getElementsByTagName("link");
   for (var i = 0; i < links.length; i++) {
@@ -22,6 +24,7 @@ function setActiveStyleSheet(title) {
     a.setAttribute("rel", on ? "stylesheet" : "alternate stylesheet");
     a.disabled = !on;
   }
+  syncStyleMenu(title);
   try { localStorage.setItem("ph-style", title); } catch (e) {}
   document.cookie = "style=" + title + "; max-age=" + 365 * 24 * 3600 + "; path=/";
 }
@@ -30,6 +33,12 @@ function getActiveStyleSheet() {
   var links = themeLinks();
   for (var i = 0; i < links.length; i++) if (!links[i].disabled && links[i].getAttribute("rel") == "stylesheet") return links[i].getAttribute("title");
   return null;
+}
+
+/* Keeps the Style Switcher dropdown showing the style in use. */
+function syncStyleMenu(title) {
+  var sel = document.getElementById("styleswitch");
+  if (sel && title) sel.value = title;
 }
 
 function readCookie(name) {
@@ -41,6 +50,6 @@ function readCookie(name) {
   var saved = null;
   try { saved = localStorage.getItem("ph-style"); } catch (e) {}
   saved = saved || readCookie("style");
-  function apply() { if (saved) setActiveStyleSheet(saved); }
+  function apply() { if (saved) setActiveStyleSheet(saved); else syncStyleMenu("nav2"); }
   if (document.readyState == "loading") document.addEventListener("DOMContentLoaded", apply); else apply();
 })();
