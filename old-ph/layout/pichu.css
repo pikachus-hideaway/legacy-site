@@ -82,7 +82,7 @@ position: absolute;
 }
 
 /* ---- 2026 readability layer: centred layout, larger text, contrast ---- */
-body {position: relative; margin: 0 auto !important;}
+body {position: relative; margin: 0 auto !important; display: flow-root; /* stops the first paragraph's margin pushing the whole page down */}
 body, td, p, a, tr {font-size: 13px; line-height: 1.5;}
 body, td {text-align: left;}
 font[size="1"] {font-size: 12px;}
