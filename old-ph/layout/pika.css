@@ -92,8 +92,17 @@ font[size="2"] {font-size: 13px;}
 font[size="3"] {font-size: 16px;}
 .title {font-size: 13px;}
 a:hover, a:focus {text-decoration: underline !important;}
-#styleswitch {font: 13px verdana, sans-serif; padding: 2px 4px; margin: 4px 0; background: #fff; color: #333; border: 1px solid #418ADD; border-radius: 3px; cursor: pointer;}
+#styleswitch {font: 13px verdana, sans-serif; padding: 2px 4px; margin: 4px 0; background: #fff; color: #333; border: 1px solid #418ADD; border-radius: 3px; cursor: pointer; max-width: 100%; box-sizing: border-box;}
 /* page is 700px wide; the 1500px background tile is shifted to stay under it */
 body {width: 700px; background-position: calc(50% + 400px) 0;}
 a:link, a:visited {color: #163f6e;}
 a:hover, a:focus, a:active {color: #0b2442;}
+/* Ocean Blue's side columns are narrow (about 139px and 129px inside the
+   background stripes), so keep the nav text a touch smaller and the
+   headings tighter so nothing spills over the edges */
+#rightnav {left: 533px; width: 121px;}
+#leftnav a, #leftnav p, #leftnav td, #leftnav font,
+#rightnav a, #rightnav p, #rightnav td, #rightnav font {font-size: 12px;}
+#leftnav .title, #rightnav .title {letter-spacing: 1px; font-size: 12px;}
+#leftnav img:not(.lost), #rightnav img:not(.lost) {max-width: 100%; height: auto;}
+#leftnav img.lost[width], #rightnav img.lost[width] {max-width: 100%; height: auto;}

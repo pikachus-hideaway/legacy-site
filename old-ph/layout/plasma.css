@@ -104,7 +104,7 @@ font[size="2"] {font-size: 13px;}
 font[size="3"] {font-size: 16px;}
 .title {font-size: 13px;}
 a:hover, a:focus {text-decoration: underline !important;}
-#styleswitch {font: 13px verdana, sans-serif; padding: 2px 4px; margin: 4px 0; background: #fff; color: #333; border: 1px solid #7CBCDC; border-radius: 3px; cursor: pointer;}
+#styleswitch {font: 13px verdana, sans-serif; padding: 2px 4px; margin: 4px 0; background: #fff; color: #333; border: 1px solid #7CBCDC; border-radius: 3px; cursor: pointer; max-width: 100%; box-sizing: border-box;}
 /* page is 1000px wide, same as the background tile */
 body {width: 1000px; background-color: #FCE5C6; background-repeat: repeat-y; background-position: 50% 0;}
 body, td {color: #5c3d26;}
