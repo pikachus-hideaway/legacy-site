@@ -332,7 +332,7 @@ MENU = [
               ('affiliate.php', 'Affiliate'), ('contactme.php', 'Contact Me'), ('credits.php', 'Credits'),
               ('faq.php', 'FAQ'), ('linktous.php', 'Link to Us'), ('myfriendcodes.php', 'My Friend Codes'),
               ('programs_software_used.php', 'Programs Used'), ('sitehistory.php', 'Site History'),
-              ('old-ph/index.html', 'Old PH (2005&ndash;2007)')]),
+              ('old-ph/index.html', 'Old Site')]),
     ('Pokémon 101', [('aapokemonindex.php', 'Anti-Anti-Pokémon'), ('history.php', 'History'),
                      ('rantsandraves.php', 'Rants and Raves'), ('pokeballs.php', 'The Poké Ball'),
                      ('whatispokemon.php', 'What is Pokémon?')]),
@@ -359,12 +359,17 @@ MARQUEE = ("Hello and welcome to Pikachu's Hideaway! &nbsp;&#9733;&nbsp; Pikachu
            "This is a restored copy of the site as it looked around 2009&ndash;2010. &nbsp;&#9733;&nbsp; Clio")
 
 
+MENU_TITLES = {'old-ph/index.html': 'Pikachu&#x27;s Hideaway, 2005&ndash;2007'}
+
+
 def header_html(title):
     menu = []
     for cat, items in MENU:
         menu.append('<p class="category">%s</p>\n<ul>' % cat)
         for href, label in items:
-            menu.append('<li><a href="%s">%s</a></li>' % (href, label))
+            tip = MENU_TITLES.get(href)
+            attr = ' title="%s"' % tip if tip else ''
+            menu.append('<li><a href="%s"%s>%s</a></li>' % (href, attr, label))
         menu.append('</ul>')
     return '''<!DOCTYPE html>
 <html lang="en">
