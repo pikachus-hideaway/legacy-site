@@ -1,3 +1,4 @@
+@font-face {font-family: 'Dancing Script'; src: url(fonts/DancingScript.woff2) format('woff2'); font-weight: 400 700; font-display: swap;}
 
 A:link {font-family: verdana; text-decoration: none; color: #245D9C;}
 A:visited {font-family: verdana; text-decoration: none; color: #245D9C;}
@@ -31,7 +32,7 @@ font-family:verdana;
 {color: #2764A9;
 letter-spacing:2px;
 font-size:25px;
-font-family:Vladimir Script, Kristen ITC;
+font-family: 'Dancing Script', Vladimir Script, Kristen ITC, cursive;
 }
 #bannerimg {
 background-image: url(../images/banner2.gif);

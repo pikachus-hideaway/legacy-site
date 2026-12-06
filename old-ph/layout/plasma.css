@@ -1,3 +1,4 @@
+@font-face {font-family: 'Dancing Script'; src: url(fonts/DancingScript.woff2) format('woff2'); font-weight: 400 700; font-display: swap;}
 
 
 
@@ -42,7 +43,7 @@ font-family:verdana;
 {color: #2764A9;
 letter-spacing:2px;
 font-size:35px;
-font-family:Vladimir Script, CAC Moose;
+font-family: 'Dancing Script', Vladimir Script, CAC Moose, cursive;
 }
 #bannerimg {
 background-image: url(../images/pandm_banner.gif);
