@@ -1,0 +1,31 @@
+body {
+	background-color:#ffffff;
+	background-image:url("../../splashes/xmas-splash-bg.png");
+	background-repeat:repeat;
+	background-position:center left;
+	font-family: Calibri,Verdana,Georgia, serif;
+	color: #000033;
+	font-size:9px;
+
+a:link, a:visited {
+ color: #CDC5DA; 
+ text-decoration: none;
+}
+a:active {
+ color: #C0E0F9;
+ text-decoration: none;
+}
+a:hover {
+ font-weight: bold; 
+ color: #C0E0F9; 
+ text-decoration: underline;
+}
+		
+.site {
+			
+font-family: Calibri,Verdana,Georgia, serif;
+color: #000033;
+font-size:10px;
+
+}
+
