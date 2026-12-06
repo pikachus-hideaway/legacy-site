@@ -1,0 +1,126 @@
+
+
+
+
+
+
+
+
+A:link {font-family: verdana; text-decoration: none; color: #307290;}
+A:visited {font-family: verdana; text-decoration: none; color: #307290;}
+A:active {font-family: verdana; text-decoration: none; color: white;}
+A:hover {font-family: verdana; text-decoration: none; color: white;}
+A.sp:link, A.sp:visted, A.active {color: #FCE5C6; } 
+body {background-color: #FCE5C6;
+background-image: url(../images/pandm_bg.gif);
+background-repeat: repeat-y
+scrollbar-arrow-color: #7CBCDC;
+scrollbar-darkshadow-color: #AAD1FC;
+scrollbar-track-color: #AAD1FC;
+scrollbar-face-color: #AAD1FC;
+scrollbar-shadow-color: #7CBCDC;
+scrollbar-highlight-color: #7CBCDC;
+scrollbar-3dlight-color: #AAD1FC;
+}
+body, td {font-family:verdana;
+text-align: left;
+color: #7F593D;
+}
+p, p.left, a, td, tr {
+font-size: 9pt;
+}
+.title
+{color: #444444;
+letter-spacing:2px;
+border: 1px #418ADD dotted;
+background-color: none;
+background-image: url(../images/title2.jpg);
+font-size:15px;
+font-family:verdana;
+}
+.title2
+{color: #2764A9;
+letter-spacing:2px;
+font-size:35px;
+font-family:Vladimir Script, CAC Moose;
+}
+#bannerimg {
+background-image: url(../images/pandm_banner.gif);
+top: 0px;
+left: 0px; 
+width: 1000px; 
+height: 650px;
+position: absolute;
+}
+#marquee {
+top: 273px;
+left: 245px; 
+width: 525px; 
+height: 19px;
+position: absolute;
+}
+#marquee2 {
+top: 224px;
+left: 240px; 
+width: 200px; 
+height: 19px;
+position: absolute;
+}
+#pikajump {
+top: 1382px;
+left: 53px; 
+width: 107px; 
+position: absolute;
+}
+#leftnav {
+top: 230px;
+left: 13px; 
+width: 194px; 
+position: absolute;
+}
+#rightnav {
+top: 0px;
+left: 796px; 
+width: 196px; 
+position: absolute;
+}
+#content {
+top: 328px;
+left: 239px; 
+width: 525px; 
+position: absolute;
+}
+A:link#leftnav
+{
+font-family: verdana; text-decoration: none; color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

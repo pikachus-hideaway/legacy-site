@@ -1,0 +1,2643 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head><meta charset="utf-8"><style>img.lost{border:0}img.lost:not([width]){max-width:48px}</style>
+    <meta http-equiv="Content-Type" content=
+    "text/html; charset=utf-8">
+<script type="text/javascript">
+/*
+Gradual-Highlight Image Script II-
+By J. Mark Birenbaum (birenbau@ugrad.cs.ualberta.ca)
+Permission granted to Dynamicdrive.com to feature script in archive
+For full source to script, visit http://dynamicdrive.com
+*/
+
+nereidFadeObjects = new Object();
+nereidFadeTimers = new Object();
+
+/* object - image to be faded (actual object, not name);
+* destop - destination transparency level (ie 80, for mostly solid)
+* rate   - time in milliseconds between trasparency changes (best under 100)
+* delta  - amount of change each time (ie 5, for 5% change in transparency)
+*/
+
+function nereidFade(object, destOp, rate, delta){
+if (!document.all)
+return
+    if (object != "[object]"){  //do this so I can take a string too
+        setTimeout("nereidFade("+object+","+destOp+","+rate+","+delta+")",0);
+        return;
+    }
+
+    clearTimeout(nereidFadeTimers[object.sourceIndex]);
+
+    diff = destOp-object.filters.alpha.opacity;
+    direction = 1;
+    if (object.filters.alpha.opacity > destOp){
+        direction = -1;
+    }
+    delta=Math.min(direction*diff,delta);
+    object.filters.alpha.opacity+=direction*delta;
+
+    if (object.filters.alpha.opacity != 25){
+        nereidFadeObjects[object.sourceIndex]=object;
+        nereidFadeTimers[object.sourceIndex]=setTimeout("nereidFade(nereidFadeObjects["+object.sourceIndex+"],"+destOp+","+rate+","+delta+")",rate);
+    }
+}
+
+</script>
+    <title>
+      Pikachu's Hideaway
+    </title>
+    <link rel="stylesheet" type="text/css" href=
+    "layout/pichu.css">
+    <link rel="alternate stylesheet" type="text/css" href=
+    "layout/pika.css" title=
+    "nav1">
+    <link rel="alternate stylesheet" type="text/css" href=
+    "layout/pichu.css" title=
+    "nav2">
+
+    <link rel="alternate stylesheet" type="text/css" href=
+    "layout/plasma.css" title=
+    "nav3">
+
+  </head>
+  <body leftmargin="0" topmargin="0" marginwidth="0" marginheight=
+  "0">
+    <div id="bannerimg">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </div><!-- <TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+       <TR>
+                <TD>
+
+
+                         <IMG SRC="images/banner.gif" WIDTH=700 HEIGHT=500 ALT=""></TD>
+        </TR>
+        <TR>
+                
+
+        </TR>
+        </TABLE>
+
+-->
+    <div style="visibility:visible" id="marquee">
+      <font size="2"><b><!-- MARQUEE -->
+
+       <marquee>Welcome to Pikachu's Hideaway! I'm your always always friendly ever cheerful webmaster Pikap0w3r along with ArticunoIce and Nick my two staff buddies! ------------------- <b>Quick News: </B> The games have all been put into one big section now. Just click on the game you want to view to access various pages on the game topic. This will help with loading time and make finding things here at PH ever more easier! ------------------- Our Fan Fiction section is soon to be re-done with a brand new layout! Please do submit your fan fiction to us by visiting
+<a href="https://web.archive.org/web/2007/http://www.freewebs.com/pikap0w3r2/PHFanFics/FicHome.htm" style=
+"text-decoration: none; ">here</a>. ------------------- Questions? Comments? Suggestions? No problem! I'm always open ears to anything you have to say about Pikachu's Hideaway! Just simply e-mail me by clicking 
+<A style=" TEXT-DECORATION: none" href="contact-removed.html">  <STRONG>here</STRONG></A>.  ------------------- On behalf of all Pikachu's Hideaway staff, we hope you enjoy your stay here at Pikachu's Hideaway!   </marquee></b></font>
+    </div>
+    <p align="center">
+      <font face="Verdana" size="2" color="#0066FF">&nbsp;</font>
+
+    </p><font size="1"><br>
+    &nbsp;</font>
+    <div style="visibility:visible" id="marquee2">
+      <b>&nbsp;&nbsp; <!-- TEXT ABOVE MARQUEE --></b> <font size=
+      "2"><b>News Ticker :</b></font>
+    </div>
+    <div style="visibility:visible" id="pikajump">
+      <font size="1">&nbsp;&nbsp; <!-- Jumping Pikachu -->
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+
+      <img class="lost" title="This image was hosted elsewhere and is lost" border="0" src=
+      "layout/placeholder-lost.svg"
+      width="100" height="134">&nbsp;</font>
+    </div>
+    <p>
+      &nbsp;
+    </p>
+    <div style="visibility:visible" id="leftnav">
+      <!-- LEFT NAVIGATION BEGINS HERE -->
+
+<p class="title" align="center">
+        <b>Sitely</b>
+      </p>
+      <p style="text-align: left">
+
+       <a href="index.html" style=
+        "text-decoration: none; ">
+        Splash</a><br>
+
+        <a href="index2.html" style=
+        "text-decoration: none; ">
+        News</a><br>
+
+        <a href="index3.html" style=
+        "text-decoration: none; ">
+        Archived News</a><br>
+
+        <a href="sitefaq.html" style=
+        "text-decoration: none; ">
+        Site/E-mail FAQ</a><br>
+
+        <a href="aboutus.html" style=
+        "text-decoration: none; ">
+        About Us</a><br>
+
+        <a href="affiliate.html" style=
+        "text-decoration: none; ">
+        Affiliate</a><br>
+
+        <a href="linktous.html" style=
+        "text-decoration: none; ">
+        Link to Us</a><br>
+
+        <a href="contactus.html" style=
+        "text-decoration: none; ">
+        Contact Us</a><br>
+
+        <a href="awardswehavewon.html" style=
+        "text-decoration: none; ">
+        Awards we won</a><br>
+
+        <a href="winouraward.html" style=
+        "text-decoration: none; ">
+        Win Our Award</a><br>
+
+        <a href="credits.html" style=
+        "text-decoration: none; ">
+        Credits</a><br>
+
+        <a href="https://web.archive.org/web/2007/http://z8.invisionfree.com/PH_Forums2/index.php?"
+        style=
+        "text-decoration: none; ">
+        Forums</a><br>
+
+        <a href="https://web.archive.org/web/2007/http://s10.invisionfree.com/PH_Forums/index.php?"
+        style=
+        "text-decoration: none; ">
+        Old Forums</a><br>
+
+        <a href=
+        "https://web.archive.org/web/2007/http://pikahideaway.pi.funpic.org/oekaki/index.php" style=
+        "text-decoration: none; ">
+        Oekaki</a><br>
+
+  
+        <a href="https://web.archive.org/web/2007/http://pub13.bravenet.com/guestbook/1066346072" style=
+        "text-decoration: none; ">
+        Guestbook</a><br></P>
+     
+<p class="title" align="center">
+        <b>The Games</b>
+      </p>
+
+      <p align="left">
+        <a href="gdnp.html"
+        style=
+        "text-decoration: none; ">
+        Diamond/Pearl</a><br></font>
+
+        <a href="gmysdun.html"
+        style=
+        "text-decoration: none; ">
+        Mystery Dungeon</a><br></font>
+
+      <a href="gemerald.html"
+        style=
+        "text-decoration: none; ">
+        Emerald</a><br>
+
+      <a href="gdash.html"
+        style=
+        "text-decoration: none; ">
+        Dash</a><br>
+    
+      <a href="gfirerleafg.html"
+        style=
+        "text-decoration: none; ">
+        Fire Red/Leaf Green</a><br>
+
+      <a href="grns.html"
+        style=
+        "text-decoration: none; ">
+        Ruby and Sapphire</a><br>
+
+      <a href="ggns.html"
+        style=
+        "text-decoration: none; ">
+       Gold and Silver</a><br>
+
+      <a href="grnb.html"
+        style=
+        "text-decoration: none; ">
+       Red and Blue</a><br>
+      </p>
+
+
+
+
+      <p class="title" align="center">
+        <b>Pokemon Anime</b>
+      </p>
+      <p align="left">
+       <a href="episodeguide-1.html"
+        style=
+        "text-decoration: none; ">
+        Episode Guide</a>
+        </font><BR></p>
+    
+
+
+<p class="title" align="center">
+        <b>The Movies</b>
+      </p>
+
+      <p align="left">
+       
+        
+         <a href=
+        "missing-page.html" style=
+        "text-decoration: none; ">
+        Mewtwo Strikes Back</a><br>
+
+        <a href="02thepowerofone.html" style=
+        "text-decoration: none; ">
+        The Power of One</a><br>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Spell of the Unown</a><br>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Celebi Voice of the Forest</a><br>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Pokemon Heros</a><br></font>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Jirachi Wish Maker</a><br></font>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Destiny Deoxys</a><br></font>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Lucario and the Mystery of Mew</a><br></font>
+        </p>
+
+
+
+
+
+<p class="title" align="center">
+        <b>Fun Stuff</b>
+      </p>
+      <p align="left">
+        
+        <a href="dont-click-here.html" style=
+        "text-decoration: none; ">
+        DON'T CLICK HERE!</a><br>
+
+
+        <a href="fanart.html" style=
+        "text-decoration: none; ">
+        Fan Art</a><br>
+
+        <a href=
+        "https://web.archive.org/web/2007/http://www.freewebs.com/pikap0w3r2/PHFanFics/FicHome.htm"
+        style=
+        "text-decoration: none; ">
+        Fan Fiction</a><br>
+
+        <a href="sprites.html" style=
+        "text-decoration: none; ">
+
+        Sprites</a><br>
+        <a href="sparky.html" style=
+        "text-decoration: none; ">
+        Sparky</a><br>
+
+        <a href="skatingpika.html" style=
+        "text-decoration: none; ">
+        Skating Pikachu</a><br>
+
+        <a href="catchapikachu.html" style=
+        "text-decoration: none; ">
+        Catch a Pikachu!<br></a>
+
+        <a href="freeavatars.html" style=
+        "text-decoration: none; ">Free
+        Avatars</a><br>
+
+        <a href="freelayouts.html" style=
+        "text-decoration: none; ">
+        Free Layouts</a><br>
+
+        <a href="freebanners.html" style=
+        "text-decoration: none; ">
+        Free Banners</a>
+      </p>
+      
+
+
+
+
+<p class="title" align="center">
+        <b>AAP</b>
+
+      </p>
+      <p align="left">
+        <font face="verdana" size="1"><a href="faqaap.html" style=
+        "text-decoration: none; ">
+        FAQ</a><br>
+
+        <a href="classification.html" style=
+        "text-decoration: none; ">
+        My Opinions</a><br>
+
+        <a href="apcounters.html" style=
+        "text-decoration: none; ">
+        AP Counters</a><br>
+
+        <a href="parent-guide-to-pkmn.html" style=
+        "text-decoration: none; ">
+        Parents guide to Pkmn</a></font>
+      </p>
+     
+<p class="title" align="center">
+        <b>Saybox</b>
+</P>
+<center></center>
+
+
+ <p class="title" align="center">
+        <b>Clubs</b>
+      </p>
+      <p align="center">
+        <a href=
+        "https://web.archive.org/web/2007/http://www.dragonflycave.com/butterfree/stoptheflaming.aspx"
+        style=
+        "text-decoration: none; ">
+
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg"
+        style="filter:alpha(opacity=50)" onmouseover=
+        "nereidFade(this,100,50,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)" border="0"></a>
+      </p>
+      <p align="center">
+        <a href=
+        "https://web.archive.org/web/2007/http://dragonfree.conforums2.com/index.cgi?board=antianticlub"
+        style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=50)" onmouseover=
+        "nereidFade(this,100,50,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a>
+      </p>
+      <p align="center">
+        <a href="https://web.archive.org/web/2007/http://www.witch-hunter.net/pikachu/index.php"
+        style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=50)" onmouseover=
+        "nereidFade(this,100,50,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a>
+
+      </p>
+      <p align="left">
+        &nbsp;
+      </p>
+    </div>
+    <div style="visibility:visible" id="rightnav">
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <p class="title" align="center">
+        <b>Style Switcher</b>
+      </p>
+
+      <p style="text-align: center">
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg"><a href="#"
+        onclick="setActiveStyleSheet('nav3'); return false;" style=
+        "text-decoration: none; ">Plasma
+        v5</a><img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border=0>
+       <BR>
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg" border=0>
+        <a href="#" onclick=
+        "setActiveStyleSheet('nav2'); return false;" style=
+        "text-decoration: none; ">Cute
+        Electric v4</a><br>
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg">
+        <a href="#" onclick=
+        "setActiveStyleSheet('nav1'); return false;" style=
+        "text-decoration: none; ">Ocean
+        Blue v3</a><br>
+
+        <br>
+      </p>
+      <p class="title" align="center">
+        <b>Episodes</b>
+      </p>
+
+      <center>
+        <font face="verdana" size="1">
+       <font size="2">
+<font face="verdana" color="#000000">
+<b>Next in Japan</b>
+</font><br>
+        <br></font>
+ <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        "IMAGE" height=
+        "96" width="127"></font>
+      
+</center>
+      <p align="center">
+
+        <font size="1"><font color="#000000"><b>Episode # 490
+</b>
+<br></font>
+</font>
+      </p>
+      
+<p align="center">
+        <font size="2"><font color="#000000">Pachirisu VS Aipom! Pokemon Contest! <br></font></font>
+      </p>
+      
+<p align="center">
+        <font size="2"><font color=
+        "#000000"><b>03/08/07</b></font></font>
+
+      </p>
+      <center>
+
+
+        <font size="2">
+<font face="verdana" color=
+        "#000000">
+<b>Recently in Japan</b></font><br>
+        <br></font> 
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        "IMAGE"
+        height="96" width="127">
+      </center>
+
+      <p align="center">
+        <font size="1"><font color="#000000"><b>Episode # 489
+</b><br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color="#000000">The Strongest Magikarp and the Most Beautiful Feebas!! <br></font></font>
+      </p>
+      <p align="center">
+        <font size="2">
+<font color=
+        "#000000"><b>03/01/07</b></font></font>
+      </p>
+
+      <p align="center">
+        <font size="2"><font face="verdana" color="#000000"><b>Next
+        in the USA</b>
+</font><br>
+        <br></font> 
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        "IMAGE"
+        height="96" width="127">
+      </p>
+      
+<p align="center">
+        <font size="1">
+<font color="#000000"><b>Episode # 467</b><br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color="#000000">Following a Maiden's Voyage! <br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color=
+        "#000000"><b>Summer 2007</b></font></font>
+      </p>
+      
+      <p align="center">
+        <font size="2"><font face="verdana" color="#000000"><b> Recently
+        in the USA</b>
+</font><br>
+        <br></font> 
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        "IMAGE"
+        height="96" width="127">
+      </p>
+      
+<p align="center">
+        <font size="1">
+<font color="#000000"><b>Episode # 468</b><br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color="#000000">Home is Where the Start Is! <br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color=
+        "#000000"><b>03/03/07</b></font></font>
+      </p>
+<p class="title" align="center">
+
+        
+<b>Top Affiliates</b>
+      </p>
+      <p style="text-align: center">
+        <font face="verdana" size="1"><a href=
+        "https://web.archive.org/web/2007/http://suta-raito.com" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt="*Suta-Raito* All Anime!" src=
+        "layout/placeholder-lost.svg" border="0" style=
+        "filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://p.espace.free.fr/" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt=
+        "Pokemon Espace! Le site d'actualite et d'information Pokemon! La langue Francaise seulement!"
+        src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://www.dragonflycave.com" title=
+        "The Cave of Dragonflies" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt="TCoD" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://www.pichus-world.com" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt=
+        ":: Visit Pichus World -- The ultimate place for Pokemon"
+        src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://pokezam.com/index.php" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt=
+        "Visit PokeZam.com!"
+        src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+
+
+        <a href="https://web.archive.org/web/2007/http://www.hostultra.com/~mewtwofan" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt="Mewtwofan's site vist now!" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        
+<br>
+        <a href="https://web.archive.org/web/2007/http://www.pokenightmare.com" style=
+        "text-decoration: none; "><img class="lost" title="This image was hosted elsewhere and is lost"   src="layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+<BR>
+        <a href="https://web.archive.org/web/2007/http://www.pkmon.net/" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt="Pkmon.Net!" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        
+</font> 
+
+      </p>
+      <p class="title" align="center">
+        <b>Normal Affiliates</b>
+      </p>
+      <p style="text-align: center">
+        <font face="verdana" size="1"><a href=
+        "https://web.archive.org/web/2007/http://www.joeyandjolty.co.uk" style=
+        "text-decoration: none; ">
+        Joey and Jolty's Home</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://www.pokevista.com" style=
+        "text-decoration: none; ">
+        Pokevista</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://sapphiremilotic.net.tf/" style=
+        "text-decoration: none; ">
+        Sapphire Milotic</a><br>
+        
+         <br>  
+        <a href="https://web.archive.org/web/2007/http://www.mewstarisland.com" style=
+        "text-decoration: none; ">
+        Mewstar Island</a><br>
+
+        <br>
+        <a href="https://web.archive.org/web/2007/http://www.aquastarvalley.com/" style=
+        "text-decoration: none; ">
+        Aquastar Valley</a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://nightmarevalley.com" style=
+        "text-decoration: none; ">
+        Valley of Nightmares</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://www.mewandmewtwo.co.nr" style=
+        "text-decoration: none; ">
+        M2M Network</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://www.moonlightcaverns.com" style=
+        "text-decoration: none; ">
+        Moonlight Caverns</a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://www.galeofdarkness.net" style=
+        "text-decoration: none; ">
+        Gale of Darkness</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://thor.sslcatacombnetworking.com/~surskitt/" style=
+        "text-decoration: none; ">
+        Randomosity</a>
+
+ </font> 
+      </p>
+      
+
+<p class="title" align="center">
+        <b>Topsites</b>
+      </p>
+
+      <center>
+        <div id="scriptmenu">
+          <font size="1">
+<a href="https://web.archive.org/web/2007/http://pichus-world.com/topsite/" style="text-decoration: none; "><img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" alt="Pichu's World Top 100" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5) "></a>
+
+<a href="https://web.archive.org/web/2007/http://ppntop50.com/in.php?id=308"  style="text-decoration: none; ">
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5) "></a>
+
+<a href="https://web.archive.org/web/2007/http://zapchu.ppntop50.com/in.php?id=558"  style="text-decoration: none; ">
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0"  style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a>
+
+</font><br>
+
+        </div>
+      </center>
+      
+
+<p class="title" align="center">
+        <b>Networks</b>
+      </p>
+      <center>
+        <a href=
+        "https://web.archive.org/web/2007/http://hostultra.com/~uncchris/network/index.php?id=index2"
+        style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" title="The Poke Gen Network" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a> 
+
+        <a title=
+        "The Joey and Jolty's Home Network" href=
+        "https://web.archive.org/web/2007/http://www.joeyandjolty.co.uk/network.html" target=
+        "_blank" style=
+        "text-decoration: none; ">
+
+        <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        border="0" onmouseover="nereidFade(this,100,30,5)" style=
+        "filter:alpha(opacity=25)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a>
+      </center>
+      
+
+<p class="title" align="center">
+        <b>Stats</b>
+      </p>
+      <center>
+        <!-- Start Bravenet.com Service Code -->
+         <!-- End Bravenet.com Service Code -->
+          online
+      </center></P>
+  
+     
+<p class="title" align="center">
+        <b>Disclaimer</b>
+      </p>
+      <center>
+
+        <font face="Times New Roman"> Copyright 2004-2007
+        Pikachu's Hideaway.</font>
+        <p>
+          Layout design by <a href=
+          "contact-removed.html" style=
+          "text-decoration: none; ">
+          Pinkie</a>, <a href="https://web.archive.org/web/2007/http://pichusworld.qn.com" style=
+          "text-decoration: none; ">
+          (www)</a>. This layout cannot be re-distributed nor used
+          by any other site apart from Pikachu's Hideaway. Action
+          will be taken against layout theft.
+        </p>
+
+        <p>
+          This a fan site created by Pikap0w3r, and Fun Latias.
+          Pokemon is a product of Nintendo, and this site is in no
+          way affiliated by them. Pokemon videos are copywrited to 4 Kids Entertainment and Pokemon USA and in no way affiliated with Pikachu's Hideaway.<BR> 1995-2007 Nintendo/Gamefreak
+        </p>
+        <p>
+          The big Pikachu in version three layout is from <a href=
+          "https://web.archive.org/web/2007/http://www.ktf-split.hr/~eni/goran/pokemon/025.html"
+          style=
+          "text-decoration: none; ">
+          here</a>. Guestbook Pikachu is from <a href=
+          "https://web.archive.org/web/2007/http://PokemonAholic.com" style=
+          "text-decoration: none; ">
+          here</a>. Most anime pictures used are either from
+          <a href="https://web.archive.org/web/2007/http://pokenightmare.com" style=
+          "text-decoration: none; ">
+
+          Pokemon Nightmare</a> or <a href="https://web.archive.org/web/2007/http://pkmn-source.net"
+          style=
+          "text-decoration: none; ">
+          Pokemon Source</a>. Some news images used by my staff may
+          be from <a href="https://web.archive.org/web/2007/http://pokemonelite2000.com" style=
+          "text-decoration: none; ">
+          Pokemon Elite 2000</a>.
+        </p>
+      </center>
+      <p>
+
+        <!-- NAVIGATION ENDS HERE -->
+      </p>
+    </div>
+    <div style="visibility:visible" id="content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p class="title2" align="center"><b>.:: TM/HM List ::.</b></p>
+<p class="title" align="center"><b>Red and Blue TM List</b></p>
+
+<FONT size=1 face="verdana">
+<center><TABLE style="WIDTH: 333px; HEIGHT: 1464px; border-collapse:collapse" cellPadding=2 border=1 id="table1" bordercolor="#3399FF">
+<TBODY>
+<TR>
+<TD bgcolor="#99CCFF" height="34"><FONT size=5 face="Verdana" color="#003399">TM #/Attack </FONT></TD>
+<TD bgcolor="#99CCFF" height="34"><FONT size=5 face="Verdana" color="#003399">&nbsp;&nbsp;Where Found </FONT></TD></TR>
+<TR>
+<TD><STRONG>TM01 (Mega Punch) </STRONG></TD>
+<TD>Mega Punch Found at Mt. Moon.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM02 (Razor Wind) </STRONG></TD>
+<TD>&nbsp; Razor Wind Found at Celadon Mega Mart.</TD></TR>
+<TR>
+<TD><STRONG>TM03 (Sword’s Dance) </STRONG></TD>
+<TD>&nbsp; Sword's Dance Found at Silph Co.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM04 (Whirlwind) </STRONG></TD>
+<TD>&nbsp; Whirlwind Found on Route 4.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM05 (Mega Kick) </STRONG></TD>
+<TD>&nbsp; Mega Kick Found on Victory Road.</TD></TR>
+<TR>
+<TD><STRONG>&nbsp;TM06 (Toxic)</STRONG></TD>
+<TD>&nbsp; Toxic Found in Fuchia City Gym. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM07 (Horn Drill) </STRONG></TD>
+<TD>&nbsp; Horn Drill Found in Celadon Mart. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM08 (Body Slam) </STRONG></TD>
+<TD>&nbsp; Body Slam Found aboard the S.S. Anne.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM09 (Take Down) </STRONG></TD>
+<TD>&nbsp; Take Down Found in Saffron City.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM10 (Double Edge) </STRONG></TD>
+<TD>&nbsp; Double Edge Found in Game Corner. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM11 (Bubble)</STRONG></TD>
+<TD>&nbsp; Bubble Found in Cerulean Gym .</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM12 (Water Gun) </STRONG></TD>
+<TD>&nbsp; Water Gun Found in Mt. Moon. </TD></TR>
+<TR>
+
+<TD>&nbsp;<STRONG>TM13 (Ice Beam) </STRONG></TD>
+<TD>&nbsp; Ice Beam Found in Celadon Mega Mart.</TD></TR>
+<TR>
+<TD><STRONG>TM14 (Blizzard)</STRONG></TD>
+<TD>&nbsp; Blizzard Found on Cinnabar Island. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM15 (Hyper Beam) </STRONG></TD>
+<TD>&nbsp; Hyper Beam Found in Celadon City. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM16 (Pay Day) </STRONG></TD>
+<TD>&nbsp; Pay Day Found along Route 12. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM17 (Submission) </STRONG></TD>
+<TD>&nbsp; Submission Found on Victory Road. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM18 (Counter) </STRONG></TD>
+<TD>&nbsp; Counter Found in Celadon Mega Mart. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM19 (Seismic Toss)</STRONG></TD>
+<TD>&nbsp; Seismic Toss Found along Route 25. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM20 (Rage) </STRONG></TD>
+<TD>&nbsp; Rage Found along Route 15. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM21 (Mega Drain) </STRONG></TD>
+<TD>&nbsp; Mega Drain Found in Celadon Gym.</TD></TR>
+<TR>
+<TD><STRONG>TM22 (Solar Beam) </STRONG></TD>
+<TD>&nbsp; Solar Beam Found on Cinnabar Island.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM23 (Dragon Rage) </STRONG></TD>
+<TD>&nbsp; Dragon Rage Found in Celadon City.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM24 (Thunderbolt) </STRONG></TD>
+<TD>&nbsp; Thunderbolt Found in Vermilion Gym.</TD></TR>
+<TR>
+<TD><STRONG>&nbsp;TM25 (Thunder)</STRONG></TD>
+<TD>&nbsp; Thunder Found in Power Plant. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM26 (Fissure) </STRONG></TD>
+<TD>&nbsp; Fissure Found in Viridian City Gym. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM27 (Body Slam) </STRONG></TD>
+<TD>&nbsp; Body Slam Found aboard the S.S. Anne.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM28 (Dig) </STRONG></TD>
+<TD>&nbsp; Dig Found in Cerulean City.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM29 (Psychic) </STRONG></TD>
+<TD>&nbsp; Psychic Found in Saffron City. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM30 (Teleport)</STRONG></TD>
+<TD>&nbsp; Teleport Found along Route 9.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM31 (Mimic) </STRONG></TD>
+<TD>&nbsp; Mimic Found in Saffron City.</TD></TR>
+<TR>
+<TD><STRONG>TM32 (Double Team) </STRONG></TD>
+<TD>&nbsp; Double Team Found in Fuchia City.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM33 (Reflect) </STRONG></TD>
+<TD>&nbsp; Reflect Found in Power Plant.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM34 (Bide) </STRONG></TD>
+<TD>&nbsp; Bide Found in Pewter City Gym.</TD></TR>
+<TR>
+<TD><STRONG>&nbsp;TM35 (Metronome)</STRONG></TD>
+<TD>&nbsp; Metronome Found in Cinnabar Island. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM36 (Self destruct) </STRONG></TD>
+<TD>&nbsp; Self Destruct Found at Silph co. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM37 (Egg Bomb) </STRONG></TD>
+<TD>&nbsp; Egg Bomb Found at Fuchia City.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM38 (Fire Blast) </STRONG></TD>
+<TD>&nbsp; Fire Blast Found at Cinnabar Island Gym.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM39 (Swift) </STRONG></TD>
+<TD>&nbsp; Swift Found at Route 12 Lookout Tower. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM40 (Skull Bash)</STRONG></TD>
+<TD>&nbsp; Skull Bash Found in Safari Zone.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM41 (Soft Boiled)</STRONG></TD>
+<TD>&nbsp; Soft Boiled Found in Celadon City.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM42 (Dream Eater) </STRONG></TD>
+<TD>&nbsp; Dream Eater Found in Viridian City.</TD></TR>
+<TR>
+<TD><STRONG>TM43 (Sky Attack) </STRONG></TD>
+<TD>&nbsp; Sky Attack Found along Victory Road.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM44 (Rest) </STRONG></TD>
+<TD>&nbsp; Rest Found aboard the S.S. Anne.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM45 (Thunder Wave) </STRONG></TD>
+<TD>&nbsp; Thunder Wave Found along Route 24.</TD></TR>
+<TR>
+<TD><STRONG>&nbsp;TM46 (Psywave)</STRONG></TD>
+<TD>&nbsp; Psywave Found in Saffron Gym. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM47 (Explosion) </STRONG></TD>
+<TD>&nbsp; Explosion Found along Victory Road. </TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM48 (Rock Slide) </STRONG></TD>
+<TD>&nbsp; Rock Slide Found on the Celadon Mega Mart Roof.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM49 (Tri Attack) </STRONG></TD>
+<TD>&nbsp; Tri Attack Found on the Celadon Mega Mart Roof.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>TM50 (Substitite) </STRONG></TD>
+<TD>&nbsp; Substitite Found on the Celadon Mega Mart Roof. </TD></TR>
+
+</TBODY></TABLE></CENTER>
+
+
+<br></FONT>
+<p class="title" align="center"><b>Red and Blue HM List</b></p>
+
+<FONT size=1 face="verdana">
+<U>
+<center><TABLE style="WIDTH: 333px; HEIGHT: 264px; border-collapse:collapse" cellPadding=2 border=1 id="table1" bordercolor="#3399FF">
+<TBODY>
+<TR>
+<TD bgcolor="#99CCFF" height="34"><FONT size=5 face="Verdana" color="#003399">TM #/Attack </FONT></TD>
+<TD bgcolor="#99CCFF" height="34"><FONT size=5 face="Verdana" color="#003399">&nbsp;&nbsp;Where Found </FONT></TD></TR>
+<TR>
+<TD><STRONG>HM01 (Cut) </STRONG></TD>
+<TD> Cut Found aboard the S.S. Anne (Captain).</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>HM02 (Fly) </STRONG></TD>
+<TD>&nbsp; Fly found along Route 16.</TD></TR>
+<TR>
+<TD><STRONG>HM03 (Surf) </STRONG></TD>
+<TD>&nbsp; Surf Found in the Safari Zone.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>HM04 (Strength) </STRONG></TD>
+<TD>&nbsp; Strength Found in Fuchia City.</TD></TR>
+<TR>
+<TD>&nbsp;<STRONG>HM05 (Flash) </STRONG></TD>
+<TD>&nbsp; Flash Found along Route 2.</TD></TR>
+
+</TBODY></TABLE></CENTER>
+<p class="title" align="center"></p>
+<Center><b>.:: <a href="grnb.html" style="text-decoration: none; ">Back</a> ::.</b></center>
+
+
+
+
+<div style="position:fixed;right:6px;bottom:6px;z-index:99;font:11px Verdana,sans-serif;background:#fffbe0;border:1px solid #4067FF;border-radius:6px;padding:4px 8px;opacity:.92">Restored archive of the old Pikachu's Hideaway (2005&ndash;2007) &middot; <a href="../index.html" style="color:#4067FF">go to v6.0</a></div></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

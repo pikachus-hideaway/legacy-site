@@ -665,3 +665,14 @@ json.dump({'pages': pages, 'news_posts': nposts,
            'wayback_hosts': sorted(LOG['wayback'])},
           open('/tmp/scripts/build_log.json', 'w'), indent=1, ensure_ascii=False)
 print('pages', pages, 'posts', nposts, 'missing', len(LOG['missing']), 'placeholders', len(LOG['placeholders']), 'php_left', len(LOG['php_left']))
+
+# ---------------------------------------------------------------- link to the restored Old PH (2005-2007), which lives in old-ph/
+_sh = os.path.join(OUT, 'sitehistory.html')
+_s = open(_sh, encoding='utf-8').read()
+_anchor = 'I donated the site\'s content to <a href="https://web.archive.org/web/2010/http://www.pichusworld.net">Pichu\'s World</a>.</P>'
+if _anchor in _s and 'old-ph/index.html' not in _s:
+    _s = _s.replace(_anchor, _anchor + '\n<p style="border:1px dashed #9db4ff;padding:6px 10px"><b>2026:</b> the old site from these years has been '
+                    'restored too. <a href="old-ph/index.html">Visit the old Pikachu\'s Hideaway (2005&ndash;2007)</a>.</p>', 1)
+    open(_sh, 'w', encoding='utf-8').write(_s)
+else:
+    print('WARNING: could not add the Old PH link to sitehistory.html')

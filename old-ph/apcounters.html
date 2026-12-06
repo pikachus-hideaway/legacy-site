@@ -1,0 +1,1080 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head><meta charset="utf-8"><style>img.lost{border:0}img.lost:not([width]){max-width:48px}</style>
+    <meta http-equiv="Content-Type" content=
+    "text/html; charset=utf-8">
+<script type="text/javascript">
+/*
+Gradual-Highlight Image Script II-
+By J. Mark Birenbaum (birenbau@ugrad.cs.ualberta.ca)
+Permission granted to Dynamicdrive.com to feature script in archive
+For full source to script, visit http://dynamicdrive.com
+*/
+
+nereidFadeObjects = new Object();
+nereidFadeTimers = new Object();
+
+/* object - image to be faded (actual object, not name);
+* destop - destination transparency level (ie 80, for mostly solid)
+* rate   - time in milliseconds between trasparency changes (best under 100)
+* delta  - amount of change each time (ie 5, for 5% change in transparency)
+*/
+
+function nereidFade(object, destOp, rate, delta){
+if (!document.all)
+return
+    if (object != "[object]"){  //do this so I can take a string too
+        setTimeout("nereidFade("+object+","+destOp+","+rate+","+delta+")",0);
+        return;
+    }
+
+    clearTimeout(nereidFadeTimers[object.sourceIndex]);
+
+    diff = destOp-object.filters.alpha.opacity;
+    direction = 1;
+    if (object.filters.alpha.opacity > destOp){
+        direction = -1;
+    }
+    delta=Math.min(direction*diff,delta);
+    object.filters.alpha.opacity+=direction*delta;
+
+    if (object.filters.alpha.opacity != 25){
+        nereidFadeObjects[object.sourceIndex]=object;
+        nereidFadeTimers[object.sourceIndex]=setTimeout("nereidFade(nereidFadeObjects["+object.sourceIndex+"],"+destOp+","+rate+","+delta+")",rate);
+    }
+}
+
+</script>
+    <title>
+      Pikachu's Hideaway
+    </title>
+    <link rel="stylesheet" type="text/css" href=
+    "layout/pichu.css">
+    <link rel="alternate stylesheet" type="text/css" href=
+    "layout/pika.css" title=
+    "nav1">
+    <link rel="alternate stylesheet" type="text/css" href=
+    "layout/pichu.css" title=
+    "nav2">
+
+    <link rel="alternate stylesheet" type="text/css" href=
+    "layout/plasma.css" title=
+    "nav3">
+
+  </head>
+  <body leftmargin="0" topmargin="0" marginwidth="0" marginheight=
+  "0">
+    <div id="bannerimg">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </div><!-- <TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+       <TR>
+                <TD>
+
+
+                         <IMG SRC="images/banner.gif" WIDTH=700 HEIGHT=500 ALT=""></TD>
+        </TR>
+        <TR>
+                
+
+        </TR>
+        </TABLE>
+
+-->
+    <div style="visibility:visible" id="marquee">
+      <font size="2"><b><!-- MARQUEE -->
+
+       <marquee>Welcome to Pikachu's Hideaway! I'm your always always friendly ever cheerful webmaster Pikap0w3r along with ArticunoIce and Nick my two staff buddies! ------------------- <b>Quick News: </B> The games have all been put into one big section now. Just click on the game you want to view to access various pages on the game topic. This will help with loading time and make finding things here at PH ever more easier! ------------------- Our Fan Fiction section is soon to be re-done with a brand new layout! Please do submit your fan fiction to us by visiting
+<a href="https://web.archive.org/web/2007/http://www.freewebs.com/pikap0w3r2/PHFanFics/FicHome.htm" style=
+"text-decoration: none; ">here</a>. ------------------- Questions? Comments? Suggestions? No problem! I'm always open ears to anything you have to say about Pikachu's Hideaway! Just simply e-mail me by clicking 
+<A style=" TEXT-DECORATION: none" href="contact-removed.html">  <STRONG>here</STRONG></A>.  ------------------- On behalf of all Pikachu's Hideaway staff, we hope you enjoy your stay here at Pikachu's Hideaway!   </marquee></b></font>
+    </div>
+    <p align="center">
+      <font face="Verdana" size="2" color="#0066FF">&nbsp;</font>
+
+    </p><font size="1"><br>
+    &nbsp;</font>
+    <div style="visibility:visible" id="marquee2">
+      <b>&nbsp;&nbsp; <!-- TEXT ABOVE MARQUEE --></b> <font size=
+      "2"><b>News Ticker :</b></font>
+    </div>
+    <div style="visibility:visible" id="pikajump">
+      <font size="1">&nbsp;&nbsp; <!-- Jumping Pikachu -->
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+
+      <img class="lost" title="This image was hosted elsewhere and is lost" border="0" src=
+      "layout/placeholder-lost.svg"
+      width="100" height="134">&nbsp;</font>
+    </div>
+    <p>
+      &nbsp;
+    </p>
+    <div style="visibility:visible" id="leftnav">
+      <!-- LEFT NAVIGATION BEGINS HERE -->
+
+<p class="title" align="center">
+        <b>Sitely</b>
+      </p>
+      <p style="text-align: left">
+
+       <a href="index.html" style=
+        "text-decoration: none; ">
+        Splash</a><br>
+
+        <a href="index2.html" style=
+        "text-decoration: none; ">
+        News</a><br>
+
+        <a href="index3.html" style=
+        "text-decoration: none; ">
+        Archived News</a><br>
+
+        <a href="sitefaq.html" style=
+        "text-decoration: none; ">
+        Site/E-mail FAQ</a><br>
+
+        <a href="aboutus.html" style=
+        "text-decoration: none; ">
+        About Us</a><br>
+
+        <a href="affiliate.html" style=
+        "text-decoration: none; ">
+        Affiliate</a><br>
+
+        <a href="linktous.html" style=
+        "text-decoration: none; ">
+        Link to Us</a><br>
+
+        <a href="contactus.html" style=
+        "text-decoration: none; ">
+        Contact Us</a><br>
+
+        <a href="awardswehavewon.html" style=
+        "text-decoration: none; ">
+        Awards we won</a><br>
+
+        <a href="winouraward.html" style=
+        "text-decoration: none; ">
+        Win Our Award</a><br>
+
+        <a href="credits.html" style=
+        "text-decoration: none; ">
+        Credits</a><br>
+
+        <a href="https://web.archive.org/web/2007/http://z8.invisionfree.com/PH_Forums2/index.php?"
+        style=
+        "text-decoration: none; ">
+        Forums</a><br>
+
+        <a href="https://web.archive.org/web/2007/http://s10.invisionfree.com/PH_Forums/index.php?"
+        style=
+        "text-decoration: none; ">
+        Old Forums</a><br>
+
+        <a href=
+        "https://web.archive.org/web/2007/http://pikahideaway.pi.funpic.org/oekaki/index.php" style=
+        "text-decoration: none; ">
+        Oekaki</a><br>
+
+  
+        <a href="https://web.archive.org/web/2007/http://pub13.bravenet.com/guestbook/1066346072" style=
+        "text-decoration: none; ">
+        Guestbook</a><br></P>
+     
+<p class="title" align="center">
+        <b>The Games</b>
+      </p>
+
+      <p align="left">
+        <a href="gdnp.html"
+        style=
+        "text-decoration: none; ">
+        Diamond/Pearl</a><br></font>
+
+        <a href="gmysdun.html"
+        style=
+        "text-decoration: none; ">
+        Mystery Dungeon</a><br></font>
+
+      <a href="gemerald.html"
+        style=
+        "text-decoration: none; ">
+        Emerald</a><br>
+
+      <a href="gdash.html"
+        style=
+        "text-decoration: none; ">
+        Dash</a><br>
+    
+      <a href="gfirerleafg.html"
+        style=
+        "text-decoration: none; ">
+        Fire Red/Leaf Green</a><br>
+
+      <a href="grns.html"
+        style=
+        "text-decoration: none; ">
+        Ruby and Sapphire</a><br>
+
+      <a href="ggns.html"
+        style=
+        "text-decoration: none; ">
+       Gold and Silver</a><br>
+
+      <a href="grnb.html"
+        style=
+        "text-decoration: none; ">
+       Red and Blue</a><br>
+      </p>
+
+
+
+
+      <p class="title" align="center">
+        <b>Pokemon Anime</b>
+      </p>
+      <p align="left">
+       <a href="episodeguide-1.html"
+        style=
+        "text-decoration: none; ">
+        Episode Guide</a>
+        </font><BR></p>
+    
+
+
+<p class="title" align="center">
+        <b>The Movies</b>
+      </p>
+
+      <p align="left">
+       
+        
+         <a href=
+        "missing-page.html" style=
+        "text-decoration: none; ">
+        Mewtwo Strikes Back</a><br>
+
+        <a href="02thepowerofone.html" style=
+        "text-decoration: none; ">
+        The Power of One</a><br>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Spell of the Unown</a><br>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Celebi Voice of the Forest</a><br>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Pokemon Heros</a><br></font>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Jirachi Wish Maker</a><br></font>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Destiny Deoxys</a><br></font>
+
+        <a href="" style=
+        "text-decoration: none; ">
+        Lucario and the Mystery of Mew</a><br></font>
+        </p>
+
+
+
+
+
+<p class="title" align="center">
+        <b>Fun Stuff</b>
+      </p>
+      <p align="left">
+        
+        <a href="dont-click-here.html" style=
+        "text-decoration: none; ">
+        DON'T CLICK HERE!</a><br>
+
+
+        <a href="fanart.html" style=
+        "text-decoration: none; ">
+        Fan Art</a><br>
+
+        <a href=
+        "https://web.archive.org/web/2007/http://www.freewebs.com/pikap0w3r2/PHFanFics/FicHome.htm"
+        style=
+        "text-decoration: none; ">
+        Fan Fiction</a><br>
+
+        <a href="sprites.html" style=
+        "text-decoration: none; ">
+
+        Sprites</a><br>
+        <a href="sparky.html" style=
+        "text-decoration: none; ">
+        Sparky</a><br>
+
+        <a href="skatingpika.html" style=
+        "text-decoration: none; ">
+        Skating Pikachu</a><br>
+
+        <a href="catchapikachu.html" style=
+        "text-decoration: none; ">
+        Catch a Pikachu!<br></a>
+
+        <a href="freeavatars.html" style=
+        "text-decoration: none; ">Free
+        Avatars</a><br>
+
+        <a href="freelayouts.html" style=
+        "text-decoration: none; ">
+        Free Layouts</a><br>
+
+        <a href="freebanners.html" style=
+        "text-decoration: none; ">
+        Free Banners</a>
+      </p>
+      
+
+
+
+
+<p class="title" align="center">
+        <b>AAP</b>
+
+      </p>
+      <p align="left">
+        <font face="verdana" size="1"><a href="faqaap.html" style=
+        "text-decoration: none; ">
+        FAQ</a><br>
+
+        <a href="classification.html" style=
+        "text-decoration: none; ">
+        My Opinions</a><br>
+
+        <a href="apcounters.html" style=
+        "text-decoration: none; ">
+        AP Counters</a><br>
+
+        <a href="parent-guide-to-pkmn.html" style=
+        "text-decoration: none; ">
+        Parents guide to Pkmn</a></font>
+      </p>
+     
+<p class="title" align="center">
+        <b>Saybox</b>
+</P>
+<center></center>
+
+
+ <p class="title" align="center">
+        <b>Clubs</b>
+      </p>
+      <p align="center">
+        <a href=
+        "https://web.archive.org/web/2007/http://www.dragonflycave.com/butterfree/stoptheflaming.aspx"
+        style=
+        "text-decoration: none; ">
+
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg"
+        style="filter:alpha(opacity=50)" onmouseover=
+        "nereidFade(this,100,50,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)" border="0"></a>
+      </p>
+      <p align="center">
+        <a href=
+        "https://web.archive.org/web/2007/http://dragonfree.conforums2.com/index.cgi?board=antianticlub"
+        style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=50)" onmouseover=
+        "nereidFade(this,100,50,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a>
+      </p>
+      <p align="center">
+        <a href="https://web.archive.org/web/2007/http://www.witch-hunter.net/pikachu/index.php"
+        style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=50)" onmouseover=
+        "nereidFade(this,100,50,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a>
+
+      </p>
+      <p align="left">
+        &nbsp;
+      </p>
+    </div>
+    <div style="visibility:visible" id="rightnav">
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <p class="title" align="center">
+        <b>Style Switcher</b>
+      </p>
+
+      <p style="text-align: center">
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg"><a href="#"
+        onclick="setActiveStyleSheet('nav3'); return false;" style=
+        "text-decoration: none; ">Plasma
+        v5</a><img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border=0>
+       <BR>
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg" border=0>
+        <a href="#" onclick=
+        "setActiveStyleSheet('nav2'); return false;" style=
+        "text-decoration: none; ">Cute
+        Electric v4</a><br>
+        <img class="lost" title="This image was hosted elsewhere and is lost" src=
+        "layout/placeholder-lost.svg">
+        <a href="#" onclick=
+        "setActiveStyleSheet('nav1'); return false;" style=
+        "text-decoration: none; ">Ocean
+        Blue v3</a><br>
+
+        <br>
+      </p>
+      <p class="title" align="center">
+        <b>Episodes</b>
+      </p>
+
+      <center>
+        <font face="verdana" size="1">
+       <font size="2">
+<font face="verdana" color="#000000">
+<b>Next in Japan</b>
+</font><br>
+        <br></font>
+ <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        "IMAGE" height=
+        "96" width="127"></font>
+      
+</center>
+      <p align="center">
+
+        <font size="1"><font color="#000000"><b>Episode # 490
+</b>
+<br></font>
+</font>
+      </p>
+      
+<p align="center">
+        <font size="2"><font color="#000000">Pachirisu VS Aipom! Pokemon Contest! <br></font></font>
+      </p>
+      
+<p align="center">
+        <font size="2"><font color=
+        "#000000"><b>03/08/07</b></font></font>
+
+      </p>
+      <center>
+
+
+        <font size="2">
+<font face="verdana" color=
+        "#000000">
+<b>Recently in Japan</b></font><br>
+        <br></font> 
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        "IMAGE"
+        height="96" width="127">
+      </center>
+
+      <p align="center">
+        <font size="1"><font color="#000000"><b>Episode # 489
+</b><br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color="#000000">The Strongest Magikarp and the Most Beautiful Feebas!! <br></font></font>
+      </p>
+      <p align="center">
+        <font size="2">
+<font color=
+        "#000000"><b>03/01/07</b></font></font>
+      </p>
+
+      <p align="center">
+        <font size="2"><font face="verdana" color="#000000"><b>Next
+        in the USA</b>
+</font><br>
+        <br></font> 
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        "IMAGE"
+        height="96" width="127">
+      </p>
+      
+<p align="center">
+        <font size="1">
+<font color="#000000"><b>Episode # 467</b><br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color="#000000">Following a Maiden's Voyage! <br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color=
+        "#000000"><b>Summer 2007</b></font></font>
+      </p>
+      
+      <p align="center">
+        <font size="2"><font face="verdana" color="#000000"><b> Recently
+        in the USA</b>
+</font><br>
+        <br></font> 
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        "IMAGE"
+        height="96" width="127">
+      </p>
+      
+<p align="center">
+        <font size="1">
+<font color="#000000"><b>Episode # 468</b><br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color="#000000">Home is Where the Start Is! <br></font></font>
+      </p>
+      <p align="center">
+        <font size="2"><font color=
+        "#000000"><b>03/03/07</b></font></font>
+      </p>
+<p class="title" align="center">
+
+        
+<b>Top Affiliates</b>
+      </p>
+      <p style="text-align: center">
+        <font face="verdana" size="1"><a href=
+        "https://web.archive.org/web/2007/http://suta-raito.com" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt="*Suta-Raito* All Anime!" src=
+        "layout/placeholder-lost.svg" border="0" style=
+        "filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://p.espace.free.fr/" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt=
+        "Pokemon Espace! Le site d'actualite et d'information Pokemon! La langue Francaise seulement!"
+        src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://www.dragonflycave.com" title=
+        "The Cave of Dragonflies" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt="TCoD" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://www.pichus-world.com" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt=
+        ":: Visit Pichus World -- The ultimate place for Pokemon"
+        src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://pokezam.com/index.php" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt=
+        "Visit PokeZam.com!"
+        src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        <br>
+
+
+        <a href="https://web.archive.org/web/2007/http://www.hostultra.com/~mewtwofan" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt="Mewtwofan's site vist now!" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        
+<br>
+        <a href="https://web.archive.org/web/2007/http://www.pokenightmare.com" style=
+        "text-decoration: none; "><img class="lost" title="This image was hosted elsewhere and is lost"   src="layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+<BR>
+        <a href="https://web.archive.org/web/2007/http://www.pkmon.net/" style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" alt="Pkmon.Net!" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a><br>
+        
+</font> 
+
+      </p>
+      <p class="title" align="center">
+        <b>Normal Affiliates</b>
+      </p>
+      <p style="text-align: center">
+        <font face="verdana" size="1"><a href=
+        "https://web.archive.org/web/2007/http://www.joeyandjolty.co.uk" style=
+        "text-decoration: none; ">
+        Joey and Jolty's Home</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://www.pokevista.com" style=
+        "text-decoration: none; ">
+        Pokevista</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://sapphiremilotic.net.tf/" style=
+        "text-decoration: none; ">
+        Sapphire Milotic</a><br>
+        
+         <br>  
+        <a href="https://web.archive.org/web/2007/http://www.mewstarisland.com" style=
+        "text-decoration: none; ">
+        Mewstar Island</a><br>
+
+        <br>
+        <a href="https://web.archive.org/web/2007/http://www.aquastarvalley.com/" style=
+        "text-decoration: none; ">
+        Aquastar Valley</a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://nightmarevalley.com" style=
+        "text-decoration: none; ">
+        Valley of Nightmares</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://www.mewandmewtwo.co.nr" style=
+        "text-decoration: none; ">
+        M2M Network</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://www.moonlightcaverns.com" style=
+        "text-decoration: none; ">
+        Moonlight Caverns</a><br>
+        <br>
+        <a href="https://web.archive.org/web/2007/http://www.galeofdarkness.net" style=
+        "text-decoration: none; ">
+        Gale of Darkness</a><br>
+        <br>
+
+        <a href="https://web.archive.org/web/2007/http://thor.sslcatacombnetworking.com/~surskitt/" style=
+        "text-decoration: none; ">
+        Randomosity</a>
+
+ </font> 
+      </p>
+      
+
+<p class="title" align="center">
+        <b>Topsites</b>
+      </p>
+
+      <center>
+        <div id="scriptmenu">
+          <font size="1">
+<a href="https://web.archive.org/web/2007/http://pichus-world.com/topsite/" style="text-decoration: none; "><img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" alt="Pichu's World Top 100" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5) "></a>
+
+<a href="https://web.archive.org/web/2007/http://ppntop50.com/in.php?id=308"  style="text-decoration: none; ">
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5) "></a>
+
+<a href="https://web.archive.org/web/2007/http://zapchu.ppntop50.com/in.php?id=558"  style="text-decoration: none; ">
+<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0"  style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a>
+
+</font><br>
+
+        </div>
+      </center>
+      
+
+<p class="title" align="center">
+        <b>Networks</b>
+      </p>
+      <center>
+        <a href=
+        "https://web.archive.org/web/2007/http://hostultra.com/~uncchris/network/index.php?id=index2"
+        style=
+        "text-decoration: none; ">
+        <img class="lost" title="This image was hosted elsewhere and is lost" title="The Poke Gen Network" src=
+        "layout/placeholder-lost.svg"
+        border="0" style="filter:alpha(opacity=25)" onmouseover=
+        "nereidFade(this,100,30,5)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a> 
+
+        <a title=
+        "The Joey and Jolty's Home Network" href=
+        "https://web.archive.org/web/2007/http://www.joeyandjolty.co.uk/network.html" target=
+        "_blank" style=
+        "text-decoration: none; ">
+
+        <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"
+        border="0" onmouseover="nereidFade(this,100,30,5)" style=
+        "filter:alpha(opacity=25)" onmouseout=
+        "nereidFade(this,10, 50, 5)"></a>
+      </center>
+      
+
+<p class="title" align="center">
+        <b>Stats</b>
+      </p>
+      <center>
+        <!-- Start Bravenet.com Service Code -->
+         <!-- End Bravenet.com Service Code -->
+          online
+      </center></P>
+  
+     
+<p class="title" align="center">
+        <b>Disclaimer</b>
+      </p>
+      <center>
+
+        <font face="Times New Roman"> Copyright 2004-2007
+        Pikachu's Hideaway.</font>
+        <p>
+          Layout design by <a href=
+          "contact-removed.html" style=
+          "text-decoration: none; ">
+          Pinkie</a>, <a href="https://web.archive.org/web/2007/http://pichusworld.qn.com" style=
+          "text-decoration: none; ">
+          (www)</a>. This layout cannot be re-distributed nor used
+          by any other site apart from Pikachu's Hideaway. Action
+          will be taken against layout theft.
+        </p>
+
+        <p>
+          This a fan site created by Pikap0w3r, and Fun Latias.
+          Pokemon is a product of Nintendo, and this site is in no
+          way affiliated by them. Pokemon videos are copywrited to 4 Kids Entertainment and Pokemon USA and in no way affiliated with Pikachu's Hideaway.<BR> 1995-2007 Nintendo/Gamefreak
+        </p>
+        <p>
+          The big Pikachu in version three layout is from <a href=
+          "https://web.archive.org/web/2007/http://www.ktf-split.hr/~eni/goran/pokemon/025.html"
+          style=
+          "text-decoration: none; ">
+          here</a>. Guestbook Pikachu is from <a href=
+          "https://web.archive.org/web/2007/http://PokemonAholic.com" style=
+          "text-decoration: none; ">
+          here</a>. Most anime pictures used are either from
+          <a href="https://web.archive.org/web/2007/http://pokenightmare.com" style=
+          "text-decoration: none; ">
+
+          Pokemon Nightmare</a> or <a href="https://web.archive.org/web/2007/http://pkmn-source.net"
+          style=
+          "text-decoration: none; ">
+          Pokemon Source</a>. Some news images used by my staff may
+          be from <a href="https://web.archive.org/web/2007/http://pokemonelite2000.com" style=
+          "text-decoration: none; ">
+          Pokemon Elite 2000</a>.
+        </p>
+      </center>
+      <p>
+
+        <!-- NAVIGATION ENDS HERE -->
+      </p>
+    </div>
+    <div style="visibility:visible" id="content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+<!-- do not edit above -->
+
+
+
+
+
+
+
+<p class="title" align="center"><b>AP Counters</b></p>
+
+<p class="title" align="center"><b>My Top 10 AP Counters</b></p>
+
+</font>
+<font size=1><P><B>Note:</B> This section is for both Pokemon lovers and haters.
+<font size=1><P>Ahhh... finally my favorite page of this whole site, the AP Counters page. Basically it's where I counter some of the things that Anti Pokemon people say about Pokemon. In short, I will counter 10 things Anti Pokemon people say, from both Anti Pokemon websites, and the things that I even hear at my own school. Here is list for them. I will of course go into detail about them as well:</P>
+<OL>
+<LI>Pokemon is just a waste of Money! 
+<LI>The Games, and the TV show have no plot! 
+<LI>Pokemon is gay! 
+<LI>People that like Pokemon are outcasts at school, and have no friends! 
+<LI>Pokemon is evil! 
+<LI>Pokemon teachs nothing but volience! 
+<LI>The show is so stupid, it makes me sick! 
+<LI>Pokemon lovers have NO life! 
+<LI>Pokemon should stopped being made and Nintendo should start making some cool games! 
+<LI>
+Pokemon is a dead fad!</LI></OL>
+
+<p class="title" align="center"><b>My Top 10 AP Counters (In detail)</b></p>
+
+<U><I>
+<P>1. Pokemon is just a waste of money!</P></I></U>
+<P>Why should you even care first of all how people spend their money? People can buy Pokemon products if they want to; it's not like you can stop them. Pokemon Lovers don't always spend all their money on Pokemon things you know, I mean I don't. I usually buy the new Pokemon games the strategy guide for the game, and maybe some Pokemon cards now and then. Wow... now that wasn't much now was it? Enough said...</p>
+
+<P>
+<U><I>2. The Games and TV show have no plot!</P></I></U>
+<P>The TV show is based on the games, and some other events put in the show. As for the games, YOU make the plot. In some cases it is good that Pokemon doesn?t have a set plot to it because it gives the player the freedom of choosing what he or she wants to do instead of following events in a certain order every time you play. That's why the games itself are so popular; it gives you freedom of doing something new every time you start a new game. </P>
+
+<I>
+<P><U>3. Pokemon is Gay!</U></P></I>
+<P>Ahhh... finally we get to this one. This is by far the most overused term used by Pokemon haters. Hold on a sec...*Goes and gets a Dictionary*...<BR> Ok I'm back. Alright now let's look up the word "gay" in my mom's old college dictionary from 1979. (Its old but it will work) Ok the word "Gay" is defined as: 1. a: happily excited b. Keenly alive and exuberant c. being a socially integrated group oriented toward and concerned with the welfare of the homosexual. Right... ok there you go, now you tell me does ANY of those definitions describe or relate in any way to Pokemon? HELL NO! So what DO you mean AP'ers when you say Pokemon is gay? I think you better look up the word "gay" yourself before you use it in context. </P><I>
+
+<P><U>4. People that like Pokemon are outcasts at school and have no friends!</U></I></P>
+<P>Wrong again... I know popular kids at my school who like it yet will not admit it to anyone mainly because they are scared of being made fun of. Many Pokemon lovers have been "outcasts" even before Pokemon even came around! I have been picked on in school ever since the 1st grade! Ummm... let me see that was in 1995, and Pokemon hit the US in 1998. In fact when everyone seemed to like Pokemon (1999-2000, which was when people liked it because it was "in") I didn't get picked on as much because everyone would come to me for help with their Pokemon games. I was more respected and liked then.</P><U>
+
+<I>
+<P>5. Pokemon is evil!</P></I></U>
+<P>No... Pokemon is not evil and for some very simple reasons. Well for one thing THERE IS NO SUCH THING AS AN EVIL POKEMON! You have to understand here...humans can make Pokemon do bad things, but the HUMANS made the Pokemon evil, they wern't born "evil" just like how people can manuipliate others to make them do bad. Also, in a Pokemon epsoide as I recall a Houndoom:<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg"> (a sometimes called an "evil" Pokemon by it's intimidating looks) saved a little baby Togepi:<img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg">. How is THAT evil? The last reason is because Pokemon has been recognized by the Vatican and praised by the good morals it teaches. Even the almighty Pope knows Pokemon isn't evil people.</P><U>
+
+<I>
+<P>6. Pokemon teaches nothing but volience!</P></I></U>
+<P>WRONG! If you mean Pokemon battles being "violence" then you are wrong and here's why. To Pokemon battling is considered play to them, and a way to grow stronger. If a Pokemon doesn't want to battle, then it might not listen to its trainer and refuse to battle. Take Ash's Pokemon Charizard back in the seasons before it listened to him. It refused to fight because Ash had not given it enough love and care. Which brings me to this. Pokemon teaches morals and lessons such friendship with your Pokemon, or anything you care about and trust which is something you need for everyday life.  </P><U>
+
+<I>
+<P>7. The show is so stupid, it makes me sick!</P></I></U>
+<P>Hmmm.... well it must not be stupid to all the millions and millions of people who watch it, that make it the most popular show on Kids WB in America. In fact it was rated the number 1 most popular cartoon/anime show in 1999 and 2000. If you don't like the show fine, I really don't care but I have heard of Pokemon haters trying to write a petition to Kids WB to ban Pokemon. Hahahahaha... just to let you know they wont stop showing Pokemon if it is the most popular show on Kids WB unless they want their ratings to fall, and they are not stupid and wouldn't do something like that. </P><U>
+
+<I>
+<P>8. Pokemon lovers have NO life!</P></I></U>
+<P>Not true at all. Take me for example, for one thing I don't obsess about updating this site every day (because I never could with work and school.) I also don't own a lot of Pokemon stuff. I own several Pokemon plushies all the Game Boy/Game Boy Advance/DS Pokemon games, three stragey guides, and around 690 Pokemon cards. I have the right the spend my money on what I love. It's good to treat yourself to the things you like and care about. There's nothing wrong with that. In all honestly, I play more Xbox 360 than Pokemon right now. Pokemon lovers do like and play other games then Pokemon you know. Just I and many others always love Pokemon at heart even when I'm not playing it.  Everyone knows that there is more to life than Pokemon!  </P><U>
+
+<I>
+<P>9. Pokemon should stopped being made and Nintendo should start making some cool games!</I></U> </P>
+<P>Well since Pokemon is one of the most popular things that Nintendo makes, and always scores big with the Pokemon games always hitting the number one top game in Japan, and usually the 2nd or 3rd most popular when the games come out in the US (according to my Game Informer magazine I get). So I guess it must be "cool" after all eh? I think you don't understand...for every one person that hates Pokemon, there are three Pokemon fans that love it. </P><U>
+
+<I>
+<P>10. Pokemon is a dead fad</I></U> </P>
+<P>Wrong again... ahhh.. this is another AP counter I couldn't wait to type up. The fact is that Pokemon has "survived" though the test of time and is loved by many still. While all the people who thought it was just "cool" to like Pokemon have ceased to like it, all the true Pokemon lovers remain. Pokemon will never die because there is always going to be someone out there who loves it (I know I will always love Pokemon) How could I not? It's made such a positive impact on my life and many other people's lives. So APer's I end this AP counters section with this: Give up trying to end Pokemon because you haven't been able to now for that past 8 years now! What makes you think that you will end it? Pokemon is here to stay forever! it will be loved 70 years from now, and beyond just like some other things such as Mickey Mouse (1930's) There is no limit to where Pokemon can go... and AAP people like myself will always be there to love and support Pokemon!  </P></FONT>
+
+
+<div style="position:fixed;right:6px;bottom:6px;z-index:99;font:11px Verdana,sans-serif;background:#fffbe0;border:1px solid #4067FF;border-radius:6px;padding:4px 8px;opacity:.92">Restored archive of the old Pikachu's Hideaway (2005&ndash;2007) &middot; <a href="../index.html" style="color:#4067FF">go to v6.0</a></div></body>
+</html> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+ 
