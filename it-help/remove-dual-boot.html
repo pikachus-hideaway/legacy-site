@@ -24,7 +24,7 @@
 
 <P><B>You have:</b> Windows XP or Vista and Linux setup as a dual boot configuration.</P>
 
-<P><B>You Want:</b> To remove your Linux partitions by re-formating thus just having Windows on your PC.</P>
+<P><B>You Want:</b> To remove your Linux partitions by re-formatting thus just having Windows on your PC.</P>
 
 <p class="title2">Things you'll Need:</p>
 <UL>
@@ -35,7 +35,7 @@
 </UL>
 
 <p class="title2">STOP! WARNING:</p>
-<P><B>BE SURE YOU HAVE YOUR OS RECOVERY CD (MENTIONED ABOVE) FOR WINDOWS. IT IS COMPLETELY NESSARRY TO HAVE IN ORDER TO FIX THE MASTER BOOT RECORD. FAILING TO ACKNOWLEDGE MAY RESULT YOUR COMPUTER NOT BEING ABLE TO BOOT WINDOWS AT ALL.</B></P>
+<P><B>BE SURE YOU HAVE YOUR OS RECOVERY CD (MENTIONED ABOVE) FOR WINDOWS. IT IS COMPLETELY NECESSARY TO HAVE IN ORDER TO FIX THE MASTER BOOT RECORD. FAILING TO ACKNOWLEDGE MAY RESULT IN YOUR COMPUTER NOT BEING ABLE TO BOOT WINDOWS AT ALL.</B></P>
 
 <p class="title2">Step 1: Preparation</p>
 <P>Ok, first and foremost, I highly recommend backing up your files to a flash drive. When I did this process at first, I completely messed up when re-formatting my partitions and wiped out Vista (Yeah, even I can screw up as easily as anyone else). Next, <b>be sure your computer boots off a CD at  start-up.</b> This is critical so that you can boot your Windows recovery CD, and another program we're going to burn to a CD later to re-size our partitions.</p>
@@ -43,7 +43,7 @@
 <P>If you followed my dual boot guide when you installed Linux Ubuntu, you already changed your BIOS settings to boot off a CD. Here's those steps again though:</P>
 <OL>
 <LI>Restart your computer, and hit the key that brings up the setup screen right away. It's a little different for each computer, but the key on my Dell Inspiron 1525 is "F2".</LI> 
-<LI>Once youÕre in the setup, you should see an option for "Boot Sequence".</LI> 
+<LI>Once you’re in the setup, you should see an option for "Boot Sequence".</LI> 
 <LI>Once there, use "shift" button and the up arrow key  
 to bring the CD/DVD/CD-RW drive to the top of the list.</LI> 
 <LI>
@@ -51,7 +51,7 @@ Then, push "enter". Finally, push the "ESC" button and then "Save/Exit".</LI>
 <LI>Just shutdown your computer after you've finished the previous step.</LI></OL>
 
 <p class="title2">Step 2: Download and Burn Gparted to CD</p>
-<P>Before we reformat our Linux partitions, we need to download a Third Party Tool called Gparted. This is the tool thats going to extend our Linux partitions back to Windows; our C drive partition later on in this guide. You can download Gparted at their website:</P>
+<P>Before we reformat our Linux partitions, we need to download a Third Party Tool called Gparted. This is the tool that's going to extend our Linux partitions back to Windows; our C drive partition later on in this guide. You can download Gparted at their website:</P>
 <P>
 <a href="http://Gparted.sourceforge.net/download.php">http://Gparted.sourceforge.net/download.php</a></P>
 
@@ -61,8 +61,8 @@ Then, push "enter". Finally, push the "ESC" button and then "Save/Exit".</LI>
 <P>Now, we're really ready to begin: 
 <OL>
 <LI>Right-click on "Computer"</LI> 
-<LI>Select "Mange"</LI>
-<LI>Now, go "Disk Management" and you'll see your partitioned hardrive.</LI> You'll see your C drive (Windows) partition, and you'll see two partitions for Linux that you allocated when you first set them up; similar to mine below (click image for full size):</LI><BR>
+<LI>Select "Manage"</LI>
+<LI>Now, go to "Disk Management" and you'll see your partitioned hard drive.</LI> You'll see your C drive (Windows) partition, and you'll see two partitions for Linux that you allocated when you first set them up; similar to mine below (click image for full size):</LI><BR>
 
 <p><center><a href="../images/it-help/dual-boot-config-screen.jpg" rel="lightbox" title="Right-click on the two Linux volumes and select Delete Volume for each of them."><img src="../images/it-help/dual-boot-config-screen.jpg" width="300" "height="300" border="0"></a></center></P>
 
@@ -86,13 +86,13 @@ Then, push "enter". Finally, push the "ESC" button and then "Save/Exit".</LI>
 
 <p class="title2">Step 5: Use Gparted to Extend the Windows Partition</p>
 <P>Technically, your computer is now "fixed" and the GRUB has been removed so Windows can now boot properly. However, that unallocated space is still, well...unallocated. The Gparted live CD will help you allocate that space and extend your Windows partition volume. </P>
-<P>Insert your Gparted CD and start up your computer. It'll take a little bit to boot up, and it'll you several questions: 
+<P>Insert your Gparted CD and start up your computer. It'll take a little bit to boot up, and it'll ask you several questions: 
 <OL>
 <LI>It'll first ask you if you want to edit your keymap. Just select "Don't touch keymap" and hit "enter".</LI>
 <LI>Next, you'll configure the language you want to use. Type "33" and hit "enter" for English.</LI>
-<LI>Hit "0" to get to Gparted's GUI. If you haven't noticed already, Gparted is in-fact based off of UNIX/Linux</li>
+<LI>Hit "0" to get to Gparted's GUI. If you haven't noticed already, Gparted is in fact based off of UNIX/Linux</li>
 </OL>
-<p>You'll now be in the Gparted GUI. It'll automatically bring the Gparted partitioner up. Now, select the "Resize/Move" button and allocate your two unallocated partitions to your Windows OS partition. It will take a few minutes to do this. When it's done though, the unallocated partitions will once again be a-part of Windows. You're all finished! Now, your computer is back to way it was before you dual-booted with Linux.</P>
+<p>You'll now be in the Gparted GUI. It'll automatically bring the Gparted partitioner up. Now, select the "Resize/Move" button and allocate your two unallocated partitions to your Windows OS partition. It will take a few minutes to do this. When it's done though, the unallocated partitions will once again be a part of Windows. You're all finished! Now, your computer is back to the way it was before you dual-booted with Linux.</P>
 
 
 
