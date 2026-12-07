@@ -331,8 +331,7 @@ MENU = [
     ('Site', [('index.php', 'Splash'), ('index2.php', 'Home'), ('aboutme.php', 'About Me'),
               ('affiliate.php', 'Affiliate'), ('contactme.php', 'Contact Me'), ('credits.php', 'Credits'),
               ('faq.php', 'FAQ'), ('linktous.php', 'Link to Us'), ('myfriendcodes.php', 'My Friend Codes'),
-              ('programs_software_used.php', 'Programs Used'), ('sitehistory.php', 'Site History'),
-              ('old-ph/index.html', 'Old Site')]),
+              ('programs_software_used.php', 'Programs Used'), ('sitehistory.php', 'Site History')]),
     ('Pokémon 101', [('aapokemonindex.php', 'Anti-Anti-Pokémon'), ('history.php', 'History'),
                      ('rantsandraves.php', 'Rants and Raves'), ('pokeballs.php', 'The Poké Ball'),
                      ('whatispokemon.php', 'What is Pokémon?')]),
@@ -350,6 +349,8 @@ MENU = [
                            ('dualbootlinux.php', 'Dual Boot Vista/Linux'), ('linux101.php', 'Linux 101'),
                            ('linuxterminology.php', 'Linux Terminology'), ('mac101.php', 'Mac 101'),
                            ('rmdualbootconfig.php', 'Removing Dual Boot'), ('webmastertips.php', 'Webmaster Tips')]),
+    ('Archives', [('old-ph/index.html', 'Old Pikachu&#x27;s Hideaway (2005&ndash;2007)'),
+                  ('old-ph/2004/index.html', 'The First Site (2004)')]),
 ]
 
 MARQUEE = ("Hello and welcome to Pikachu's Hideaway! &nbsp;&#9733;&nbsp; Pikachu's Hideaway was developed on a "
@@ -681,7 +682,8 @@ _s = open(_sh, encoding='utf-8').read()
 _anchor = 'I donated the site\'s content to <a href="https://web.archive.org/web/2010/http://www.pichusworld.net">Pichu\'s World</a>.</P>'
 if _anchor in _s and 'old-ph/index.html' not in _s:
     _s = _s.replace(_anchor, _anchor + '\n<p style="border:1px dashed #9db4ff;padding:6px 10px"><b>2026:</b> the old site from these years has been '
-                    'restored too. <a href="old-ph/index.html">Visit the old Pikachu\'s Hideaway (2005&ndash;2007)</a>.</p>', 1)
+                    'restored too. <a href="old-ph/index.html">Visit the old Pikachu\'s Hideaway (2005&ndash;2007)</a>, '
+                    'or <a href="old-ph/2004/index.html">the very first site from 2004</a>.</p>', 1)
     open(_sh, 'w', encoding='utf-8').write(_s)
 else:
     print('WARNING: could not add the Old PH link to sitehistory.html')
