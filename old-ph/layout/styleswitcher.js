@@ -1,35 +1,48 @@
 /* Style switcher for the old Pikachu's Hideaway.
-   Same idea as the 2006 original (setActiveStyleSheet('nav1'/'nav2'/'nav3')),
-   updated in 2026 so it works in modern browsers: the chosen alternate
-   stylesheet is switched to rel="stylesheet" (browsers don't reliably load
-   an alternate sheet just because it's enabled), and the choice is kept in
-   both localStorage and a cookie. The style links were later replaced by a
-   dropdown (#styleswitch) that calls setActiveStyleSheet() on change.
+   Same idea as the 2006 original (setActiveStyleSheet('nav1'/'nav2'/'nav3')).
+   The style choices are the titled <link> tags in each page's <head>
+   (nav1 = Ocean Blue, nav2 = Cute Electric, nav3 = Plasma). The dropdown
+   (#styleswitch) calls setActiveStyleSheet() on change.
 
-   Each saved choice carries the time it was made ("nav3|1765100000000"), and
-   a page uses whichever saved copy is newest. That matters because some
-   browsers (Firefox, when pages are opened straight from the disk) give every
-   page its own localStorage, so one page could hold an older choice than the
-   one you just made on another page. */
-function themeLinks() {
-  var out = [], links = document.getElementsByTagName("link");
+   How it works now (2026): the titled links are left alone. The chosen style
+   is loaded through one extra, untitled link (#ph-theme) that this script adds
+   after them, and switching styles just changes that link's address.
+   Flipping the titled links between "stylesheet" and "alternate stylesheet"
+   (the old way) made Firefox reload them in the background and sometimes
+   show the wrong one, so this avoids that completely.
+
+   The choice is kept in both localStorage and a cookie. Each saved choice
+   carries the time it was made ("nav3|1765100000000"), and a page uses
+   whichever saved copy is newest. Some browsers (Firefox, when pages are
+   opened straight from the disk) give every page its own localStorage, so
+   one page could otherwise hold an older choice. */
+
+/* The titled style links, as {title: href}. */
+function themeHrefs() {
+  var out = {}, links = document.getElementsByTagName("link");
   for (var i = 0; i < links.length; i++) {
-    var a = links[i], rel = (a.getAttribute("rel") || "").toLowerCase();
-    if (rel.indexOf("style") != -1 && a.getAttribute("title")) out.push(a);
+    var a = links[i], rel = (a.getAttribute("rel") || "").toLowerCase(), t = a.getAttribute("title");
+    if (t && rel.indexOf("style") != -1 && !out[t]) out[t] = a.getAttribute("href");
   }
   return out;
 }
 
+var currentStyle = null;
+
 /* Turns on the style called title. Returns false if the page has no such style. */
 function showStyleSheet(title) {
-  var links = themeLinks(), found = false;
-  for (var i = 0; i < links.length; i++) if (links[i].getAttribute("title") == title) found = true;
-  if (!found) return false;
-  for (var i = 0; i < links.length; i++) {
-    var a = links[i], on = a.getAttribute("title") == title;
-    a.setAttribute("rel", on ? "stylesheet" : "alternate stylesheet");
-    a.disabled = !on;
+  var href = themeHrefs()[title];
+  if (!href) return false;
+  var link = document.getElementById("ph-theme");
+  if (!link) {
+    link = document.createElement("link");
+    link.id = "ph-theme";
+    link.rel = "stylesheet";
+    link.type = "text/css";
+    (document.head || document.getElementsByTagName("head")[0]).appendChild(link);
   }
+  if (link.getAttribute("href") != href) link.setAttribute("href", href);
+  currentStyle = title;
   syncStyleMenu(title);
   return true;
 }
@@ -43,9 +56,7 @@ function setActiveStyleSheet(title) {
 }
 
 function getActiveStyleSheet() {
-  var links = themeLinks();
-  for (var i = 0; i < links.length; i++) if (!links[i].disabled && links[i].getAttribute("rel") == "stylesheet") return links[i].getAttribute("title");
-  return null;
+  return currentStyle;
 }
 
 /* Keeps the Style Switcher dropdown showing the style in use. */
@@ -61,7 +72,7 @@ function readCookie(name) {
 }
 
 /* "nav3|1765100000000" -> {title: "nav3", time: 1765100000000}.
-   Values saved before this change ("nav3") count as the oldest. */
+   Values saved before the timestamps were added ("nav3") count as the oldest. */
 function parseSaved(value) {
   if (!value) return null;
   var parts = String(value).split("|");
@@ -80,7 +91,7 @@ function savedStyleSheet() {
 
 function applySavedStyleSheet() {
   var saved = savedStyleSheet();
-  if (!saved || !showStyleSheet(saved)) syncStyleMenu(getActiveStyleSheet() || "nav2");
+  if (!saved || !showStyleSheet(saved)) syncStyleMenu(currentStyle || "nav2");
 }
 
 (function () {
