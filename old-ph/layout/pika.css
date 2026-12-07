@@ -6,7 +6,7 @@ A:active {font-family: verdana; text-decoration: none; color: white;}
 A:hover {font-family: verdana; text-decoration: none; color: white;}
 A.sp:link, A.sp:visted, A.sp:active {color: white; }
 body {background-color: #FFFFFF;
-background-image: url(../images/bg-oceanblue.gif);
+background-image: url(../images/site/layout-pika-bg.gif);
 scrollbar-arrow-color: #D2E7FE;
 scrollbar-darkshadow-color: #AAD1FC;
 scrollbar-track-color: #AAD1FC;
@@ -24,7 +24,7 @@ cursor:crosshair;}
 letter-spacing:2px;
 border: 1px #418ADD dashed;
 background-color: none;
-background-image: url(../images/title.jpg);
+background-image: url(../images/site/layout-pika-title.jpg);
 font-size:12px;
 font-family:verdana;
 }
@@ -35,7 +35,7 @@ font-size:25px;
 font-family: 'Dancing Script', Vladimir Script, Kristen ITC, cursive;
 }
 #bannerimg {
-background-image: url(../images/banner2.gif);
+background-image: url(../images/banners/layout-pika-banner.gif);
 top: 0px;
 left: 0px; 
 width: 700px; 

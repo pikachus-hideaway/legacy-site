@@ -13,7 +13,7 @@ A:active {font-family: verdana; text-decoration: none; color: white;}
 A:hover {font-family: verdana; text-decoration: none; color: white;}
 A.sp:link, A.sp:visted, A.active {color: #FCE5C6; } 
 body {background-color: #FCE5C6;
-background-image: url(../images/pandm_bg.gif);
+background-image: url(../images/site/layout-plasma-bg.gif);
 background-repeat: repeat-y;
 scrollbar-arrow-color: #7CBCDC;
 scrollbar-darkshadow-color: #AAD1FC;
@@ -35,7 +35,7 @@ font-size: 9pt;
 letter-spacing:2px;
 border: 1px #418ADD dotted;
 background-color: none;
-background-image: url(../images/title2.jpg);
+background-image: url(../images/site/layout-plasma-title.jpg);
 font-size:15px;
 font-family:verdana;
 }
@@ -46,7 +46,7 @@ font-size:35px;
 font-family: 'Dancing Script', Vladimir Script, CAC Moose, cursive;
 }
 #bannerimg {
-background-image: url(../images/pandm_banner.gif);
+background-image: url(../images/banners/layout-plasma-banner.gif);
 top: 0px;
 left: 0px; 
 width: 1000px; 

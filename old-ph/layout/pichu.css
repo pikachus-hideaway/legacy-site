@@ -5,7 +5,7 @@ A:active {font-family: verdana; text-decoration: none; color: #F9D7A7;}
 A:hover {font-family: verdana; text-decoration: none; color: #F3AB55;}
 A.sp:link, A.sp:visted, A.active {color: #FAF3B7; } 
 body {background-color: #FAF3B7;
-background-image: url(../images/bg.gif);
+background-image: url(../images/site/layout-pichu-bg.gif);
 scrollbar-arrow-color: #FAF3B7;
 scrollbar-darkshadow-color: #D9D7D7;
 scrollbar-track-color: #FAF3B7;
@@ -33,7 +33,7 @@ font-size:25px;
 font-family: 'Dancing Script', Vladimir Script, Kristen ITC, cursive;
 }
 #bannerimg {
-background-image: url(../images/banner.gif);
+background-image: url(../images/banners/layout-pichu-banner.gif);
 top: 0px;
 left: 0px; 
 width: 700px; 
