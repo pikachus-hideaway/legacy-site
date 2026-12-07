@@ -89,7 +89,9 @@ function applySavedStyleSheet() {
   applySavedStyleSheet();
   /* Run again once the page is built, so the dropdown shows the right style. */
   if (document.readyState == "loading") document.addEventListener("DOMContentLoaded", applySavedStyleSheet);
-  /* Pages reopened with Back/Forward are shown from the browser's memory
-     without running scripts again, so check the saved style then too. */
-  window.addEventListener("pageshow", function (e) { if (e.persisted) applySavedStyleSheet(); });
+  /* Check again each time the page is shown. Pages reopened with
+     Back/Forward may come from the browser's memory without running scripts
+     again, or be reloaded with the browser putting back the dropdown's old
+     value after the step above; either way the newest saved style wins. */
+  window.addEventListener("pageshow", applySavedStyleSheet);
 })();
