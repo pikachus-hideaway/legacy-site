@@ -2,3 +2,11 @@ Thumbs.db
 .DS_Store
 desktop.ini
 tools/image-recovery/out/
+
+# build output and dependencies
+dist/
+astro/
+.astro/
+node_modules/
+__pycache__/
+*.pyc
