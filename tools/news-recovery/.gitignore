@@ -1,0 +1,7 @@
+# raw Wayback downloads stay local (some contain old e-mail addresses);
+# source/ holds scrubbed copies of the five captures the build reads
+/2*_*.htm
+# CDX listings of other people's / later sites (checked, nothing relevant)
+cdx-pichusworld.txt
+cdx-tripod.txt
+cdx-wingsketcher.txt

@@ -1,0 +1,497 @@
+<HTML>
+<HEAD>
+
+
+
+
+<!--Special Effects upon page enter credit- Dynamic Drive (www.dynamicdrive.com) For full source code, installation instructions, 100's more free DHTML Scripts, and Terms Of Use, visit dynamicdrive.com--><meta http-equiv="Page-Enter" content="blendTrans(Duration=1.0)">
+
+
+
+<script>
+
+/*
+Gradual-Highlight Image Script II-
+By J. Mark Birenbaum ([e-mail removed])
+Permission granted to Dynamicdrive.com to feature script in archive
+For full source to script, visit http://dynamicdrive.com
+*/
+
+nereidFadeObjects = new Object();
+nereidFadeTimers = new Object();
+
+/* object - image to be faded (actual object, not name);
+* destop - destination transparency level (ie 80, for mostly solid)
+* rate   - time in milliseconds between trasparency changes (best under 100)
+* delta  - amount of change each time (ie 5, for 5% change in transparency)
+*/
+
+function nereidFade(object, destOp, rate, delta){
+if (!document.all)
+return
+    if (object != "[object]"){  //do this so I can take a string too
+        setTimeout("nereidFade("+object+","+destOp+","+rate+","+delta+")",0);
+        return;
+    }
+
+    clearTimeout(nereidFadeTimers[object.sourceIndex]);
+
+    diff = destOp-object.filters.alpha.opacity;
+    direction = 1;
+    if (object.filters.alpha.opacity > destOp){
+        direction = -1;
+    }
+    delta=Math.min(direction*diff,delta);
+    object.filters.alpha.opacity+=direction*delta;
+
+    if (object.filters.alpha.opacity != 25){
+        nereidFadeObjects[object.sourceIndex]=object;
+        nereidFadeTimers[object.sourceIndex]=setTimeout("nereidFade(nereidFadeObjects["+object.sourceIndex+"],"+destOp+","+rate+","+delta+")",rate);
+    }
+}
+
+</script>
+
+<TITLE>Pikachu's Hideaway</TITLE>
+
+
+<!-- CSS -->
+
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<style type="text/css">
+A:link {font-family: verdana; text-decoration: none; color: #245D9C;}
+A:visited {font-family: verdana; text-decoration: none; color: #245D9C;}
+A:active {font-family: verdana; text-decoration: none; color: white;}
+A:hover {font-family: verdana; text-decoration: none; color: white;}
+body {scrollbar-arrow-color: #D2E7FE;
+scrollbar-darkshadow-color: #AAD1FC;
+scrollbar-track-color: #AAD1FC;
+scrollbar-face-color: #AAD1FC;
+scrollbar-shadow-color: #5493DA;
+scrollbar-highlight-color: #5493DA;
+scrollbar-3dlight-color: #AAD1FC;}
+body, td {font-family:verdana;
+font-size:10px;
+text-align: justify;
+color: #444444;
+cursor:crosshair;}
+.title
+{color: #444444;
+letter-spacing:2px;
+border: 1px #418ADD dashed;
+background-color: none;
+background-image: url(title.jpg);
+font-size:12px;
+font-family:verdana;
+}
+.title2
+{color: #2764A9;
+letter-spacing:2px;
+font-size:25px;
+font-family:Vladimir Script;
+}
+</style>
+
+
+
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0 MARGINWIDTH=0 MARGINHEIGHT=0 BACKGROUND=http://img.photobucket.com/albums/v292/Pikap0w3r/bg.gif>
+
+
+
+
+
+<TABLE WIDTH=600 BORDER=0 CELLPADDING=0 CELLSPACING=0>
+        <TR>
+                <TD>
+
+
+                        <IMG SRC="http://img.photobucket.com/albums/v292/Pikap0w3r/banner.gif" WIDTH=700 HEIGHT=500 ALT=""></TD>
+        </TR>
+        <TR>
+                <TD>
+                        <IMG SRC="http://img.photobucket.com/albums/v292/Pikap0w3r/bg2.gif" WIDTH=700 HEIGHT=200 ALT=""></TD>
+        </TR>
+        </TABLE>
+
+
+<font size="2">
+
+
+<div style="position: absolute; top: 332px; left: 12px; width: 504px; height:19px; visibility:visible">
+
+
+<b>
+
+
+
+<!-- MARQUEE -->
+
+<MARQUEE>
+We now a have a brand new layout! Isn't it lovely? ---------------&nbsp; Hopefully there is no errors in it, if you notice any, please notify <a href="mailto:[e-mail removed]">Pinkie</a> (the person who designed the layout) so it can be quickly sorted out. ---------------- Enjoy ---------------</MARQUEE>
+
+
+
+</div>
+<p align="center"><font face="Verdana" size="2" color="#0066FF">&nbsp; </font>
+</p></centre>
+
+
+</b><font size="1"><br>
+&nbsp;
+
+
+
+
+</div>
+
+
+</font>
+
+
+<div style="position: absolute; top: 304px; left: 14px; width: 128px; height:19px; visibility:visible">
+
+
+<b>&nbsp;&nbsp;
+
+
+
+<!-- TEXT ABOVE MARQUEE -->
+
+</b></font><font size="2" color="#000099"><b>News Ticker :</b></div>
+
+
+</font><font size="1">
+
+
+<div style="position: absolute; top: 1382px; left: 53px; width: 107px; height:139px; visibility:visible">
+
+
+&nbsp;&nbsp;
+
+
+
+<!-- Jumping Pikachu -->
+
+<br>
+<img border="0" src="http://img.photobucket.com/albums/v292/Pikap0w3r/802b72eb.gif" width="100" height="134">&nbsp;
+
+
+
+
+</div>
+
+
+<p>&nbsp;</p>
+
+
+</font>
+
+
+
+<div style="position: absolute; top: 408px; left: 9px; width: 132px; height:977px; visibility:visible">
+
+
+<!-- LEFT NAVIGATION BEGINS HERE -->
+<p class="title" align="center"><b>Sitely</b></p>
+<p style="text-align: left"><FONT face=verdana size=1><A href="index.htm">Splash</A><BR>
+<A href="index2.htm">Home</A><BR><A href="About Us.htm ">About Us</A><BR>
+<A href="Affiliate.htm">Affiliate</A><BR><A href="Link to Us.htm">Link to Us</A><BR>
+<A href="Contact Us.htm">Contact Us</A><BR><A href="Awards we have won.htm">
+Awards we won</A><BR>
+<A href="Win our award.htm">Win Our Award</A><BR>
+<A href="http://pikap0w3r2.proboards31.com">Forums</A><BR>
+<A href="http://pub13.bravenet.com/guestbook/1066346072">Guestbook</A></FONT></p>
+
+
+<p class="title" align="center"><b>Ruby and Sapphire</b></p>
+<p style="text-align: left">
+<FONT face=verdana size=1> <A href="overview of r and s.htm">My Review </A><BR>
+<A href="Gym Leaders Guide.htm">Gym Leaders Guide</A><BR>
+<A href="Lengendaries Guide.htm">Lengendaries Guide</A><BR>
+<A href="Berries Guide.htm">Berries Guide </A><BR><A href="Breeding Guide.htm">
+Breeding Guide </A><BR>
+<A href="Shinies Guide.htm">Shinies Guide </A><BR><A href="EV Guides.htm">EV
+Guide </A><BR>
+<A href="Tm Hm Lists.htm">Tm / Hm List</A></FONT><font face="Verdana" size="1">
+</p>
+
+<p class="title" align="center"><b>Gold and Silver</b></p>
+<p align="left"><FONT face=verdana size=1><A href="overview of g and s.htm">My
+Review</A><BR>
+<A href="Gym Leader Guide2.htm">Gym Leaders Guide</A><BR>
+<A href="Lengendaries Guide2.htm">Lengendaries Guide</A><BR>
+<A href="Breeding Guide2.htm">Breeding Guide</A><BR>
+<A href="Tm Hm list2.htm">Tm / Hm List</A><BR>
+</p>
+
+<p class="title" align="center"><b>Red and Blue</b></p>
+<p align="left">
+<A href="overview of r and b.htm">My Review</A><BR>
+<A href="Gym Leaders Guide3.htm">Gym Leaders Guide</A><BR>
+<A href="Lengendaries Guide 3.htm">Lengendaries Guide</A><BR>
+<A href="Tm Hm List 3.htm">Tm / Hm List</A></p>
+
+
+<p class="title" align="center"><b>Fun Stuff</b></p>
+<p align="left">
+<A href="DONT CLICK HERE.htm">DON'T CLICK HERE!</A><BR><A href="Poke Quiz.htm">
+Poke Quiz</A><BR>
+<A href="POTM.htm">POTM</A><BR><A href="Fan Art.htm">Fan Art</A><BR>
+<A href="Sparky.htm">Sparky</A><BR><A href="Skating Pika.htm">Skating Pikachu</A><BR>
+<A href="Free Avatars.htm">Free Avatars</A>    <font color=FF0000>NEW!</font><BR>
+<A href="Free Layouts.htm">Free Layouts</A>    <font color=FF0000>NEW!</font><BR></font><font face="Verdana" size="1"></p>
+
+
+
+<p class="title" align="center"><b>AAP</b></p>
+<p align="left"><FONT face=verdana size=1><A href="FAQ.htm">FAQ</A><BR>
+<A href="Classification.htm">My Opinions</A><BR><A href="AP Counters.htm">AP
+Counters</A></FONT>
+
+
+</p>
+
+
+<p class="title" align="center"><b>Clubs</b></p>
+<p align="center">
+
+
+<A href="http://www.dragonflycave.com/butterfree/stoptheflaming.aspx">
+<IMG src="http://www.dragonflycave.com/butterfree/antiflame.gif" style="filter:alpha(opacity=50)" onmouseover="nereidFade(this,100,50,5)" onmouseout="nereidFade(this,10, 50, 5)" border="0"></A></FONT></p>
+
+
+<p align="center">
+<A href="http://dragonfree.conforums2.com/index.cgi?board=antianticlub">
+<IMG src="http://www.vilhjalmur.com/butterfree/antianticlub.gif" border="0" style="filter:alpha(opacity=50)" onmouseover="nereidFade(this,100,50,5)" onmouseout="nereidFade(this,10, 50, 5)"></A></p>
+<p align="left">
+&nbsp;</p></div>
+
+
+<div style="position: absolute; top: 66px; left: 531px; width: 123px; height:1243px; visibility:visible">
+
+
+
+
+
+
+
+<!-- Affiliates - disclaimer     A.K.A    RIGHT HAVIAGTION     BEGINS HERE -->
+
+
+
+
+
+
+
+&nbsp;<p class="title" align="center"><b>Affiliates</b></p>
+<p style="text-align: center">
+<FONT face=verdana size=1>
+<a href="http://www.dragonflycave.com" title="The Cave of Dragonflies" target="_blank"><img src="http://www.vilhjalmur.com/butterfree/psbuttonb7.gif" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<A href="http://www.hostultra.com/~mewtwofan"><IMG alt="Mewtwofan's site vist now!" src="http://img.photobucket.com/albums/v292/Pikap0w3r/mewtwofan.bmp" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<a href="http://www.joeyandjolty.co.uk" title="Joey and Jolty's Home" target="_blank"><img src="http://www.joeyandjolty.co.uk/joltybutton.gif" border="0"  style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<A href="http://www.pokestadium.vze.com"><IMG alt="Come vist Poke Stadium!" src="http://img.photobucket.com/albums/v292/Pikap0w3r/pkmnstadium.bmp" border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<a href="http://www.mewstarisland.com"><img src="http://www.mewstarisland.com/images/linkbutton2.gif" alt="
+Take a trip to Mewstar Island!" title="Come visit Mewstar Island! ^^" border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<A href="http://pichusworld.qn.com"><IMG alt=":: Visit Pichus World -- The ultimate place for pokemon" src="http://www.freewebs.com/pichus_world_pics/pichubutton.gif" border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A></A><BR>
+<a href="http://www.freewebs.com/timmydagreat" title=".Umbreon Trainers Lair" target="_blank"><img src="http://img.photobucket.com/albums/v118/Timmydagreat/utl.gif" border="0"  style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<A href="http://www.freewebs.com/funlatias"><IMG height=31 alt="Dare you step into Raikou's Lair?" src="http://www.freewebs.com/funlatias/raikoulair[1].gif" width=88 border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<A href="http://crazypika2.proboards23.com"><IMG alt="Pikachu's Paradise Forums!" src="http://img.photobucket.com/albums/v292/Pikap0w3r/pikaparadicebutton.gif" border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<A href="http://www.xantansnest.com"><IMG alt="Xantan's Nest!" src="http://img.photobucket.com/albums/v292/Pikap0w3r/Xantan.bmp" border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<A href="http://www.FreezachusPlace.co.sr"><IMG alt="Freezachu's Place!" src="http://img.photobucket.com/albums/v292/Pikap0w3r/Freezaplace.bmp" border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" ></A><BR>
+<A href="http://www.surskitty.vzeu.com"><IMG alt="Vist Surskitty's Land!" src="http://img.photobucket.com/albums/v292/Pikap0w3r/mybutton.bmp" border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" > </A><BR>
+<a href="http://www.sableyespalace.com"><img src="http://www.freewebs.com/sableyespalace/button5.png" border=0 style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)" > </A></FONT>
+<BR>
+&nbsp;</p>
+
+
+<p class="title" align="center"><b>Topsites</b></p></font><center>
+
+
+
+
+
+
+
+<div id="scriptmenu">
+<font size="1">
+<a href="http://www.mewshangout.com/topsitez/in.php?id=163">
+<img src="http://www.mewshangout.com/topsitez/button.php?id=163" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)">
+</a>
+
+
+<a href="http://www.mewstarisland.com/topsite/in.php?id=48">
+<img src="http://www.mewstarisland.com/topsite/button.php?id=48" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)">
+</a>
+
+<a href="http://ppntop50.com/in.php?id=308">
+<img src="http://ppntop50.com/button.php?id=308" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)">
+</a>
+
+<a href="http://www.pokemonstation.com/topsite/in.php?id=67">
+<img src="http://www.pokemonstation.com/topsite/button.php?id=67" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)">
+</a>
+
+<A href="http://poketop.mybesthost.com/topsites//in.php?id=7"><IMG src="http://poketop.mybesthost.com/topsites//button.php?id=7" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></A></FONT>
+
+
+<br>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+</center>
+
+<p class="title" align="center"><b>Networks</b></p>
+<center>
+
+
+
+
+<A href="http://hostultra.com/~uncchris/network/index.php?id=index2">
+<IMG title="The Poke Gen Network" src="http://img.photobucket.com/albums/v292/Pikap0w3r/net.bmp" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></A>
+
+<A title="The Joey and Jolty's Home Network" href="http://www.joeyandjolty.co.uk/network.html" target=_blank>
+<IMG src="http://www.joeyandjolty.co.uk/images/jjhn5.png" border="0" onmouseover="nereidFade(this,100,30,5)" style="filter:alpha(opacity=25)" onmouseout="nereidFade(this,10, 50, 5)"></A></FONT></center>
+
+
+<p class="title" align="center"><b>Stats</b></p>
+<center>
+<!-- Start Bravenet.com Service Code -->
+<script language="JavaScript" type="text/javascript" src="http://pub13.bravenet.com/counter/code.php?id=383593&usernum=1066346072&cpv=2"></script>
+<!-- End Bravenet.com Service Code -->
+
+
+<SCRIPT src="http://fastonlineusers.com/online.php?d=www.freewebs.com/pikap0w3r2"></SCRIPT>
+online
+
+</center></p>
+
+<p class="title" align="center"><b>Saybox</b></p><center>
+<SCRIPT language=javascript src="http://saybox.co.uk/output.php?user=Pikap0w3r"></SCRIPT>
+
+<p class="title" align="center"><b>Disclaimer</b></p><center>
+
+Copyright <font face="Times New Roman">© </font>2004 Pikachu's Hideaway.&nbsp;<p>
+Layout design by <a href="mailto:[e-mail removed]">Pinkie</a>,
+<a href="http://pichusworld.qn.com">(www)</a>. This layout cannot be
+re-distributed nor used by any other site apart from Pikachu's Hideaway. Action
+will be taken against layout theft.</p>
+<p>
+The big Pikachu in the banner is from
+<a href="http://www.ktf-split.hr/~eni/goran/pokemon/025.html">
+This Site</a>. The Pikachu used in the splash is from <a href="http://www.http://pichusworld.qn.com">Pichu's World</A>. </p>
+<p>This a fan site created by Pikap0w3r, and Fun Latias. Pokemon is a product of
+nintendo, and this site is in no way affiliated by them. 1995-2004
+Pokemon/Gamefreak</p>
+</center>
+<p>
+
+<!-- NAVIGATION ENDS HERE -->
+
+</div>
+
+
+
+
+<div style="position: absolute; top: 379px; left: 169px; width: 342px; visibility:visible">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<P class="title2" align=center><b>.:: News ::.</b></P>
+</font>
+<P><B>Update: Ack... x_x March 2, 2005</B></P>
+<P align=left><img src="http://img.photobucket.com/albums/v292/Pikap0w3r/PikaAvy.bmp">&nbsp;&nbsp;&nbsp;Ok you can kill me now... I haven't updated in AGES T_T. Well anyway...I put up some new fan art I did. They are sketches that I did over Feburary! Go check em out in the fan art section ^^. The POTM will be up later today by the way... not sure whats its going to be yet. Oh! and I'm even getting a new forum up in a few days! See? I haven't totally been slacking off with updating stuff o.o;;<BR><BR>3/3/05 EDIT: I still haven't decided on a POTM yet.. but I recoded the current forums yet again. I got rid of all the bugs in it, so I think I'm going to stick with my current forum just a little longer...<BR><BR>
+<BR><P align=left>Update by: <B>Pikap0w3r</B><img src="http://img79.exs.cx/img79/8167/pikachu17ix.png"</img>
+<BR><BR>--------------------------------------------------------------------</p>
+<P><B>Update: Sigh... Feburary 15, 2005</B></P>
+<P align=left><img src="http://img.photobucket.com/albums/v292/Pikap0w3r/PikaAvy.bmp">&nbsp;&nbsp;&nbsp;First I would like to say sorry for the lack of updates.. I have been really busy with other things...I didn't have much time to update today, but I did do the POTM which is now Luvdisc. Also we have a new affiliate Xantan's Nest. I hope everyone had a good Valentines Day by the way. Ok thats all I can do for now.. sorry.<BR><BR>
+<BR><P align=left>Update by: <B>Pikap0w3r</B><img src="http://img79.exs.cx/img79/8167/pikachu17ix.png"</img>
+<BR><BR>--------------------------------------------------------------------</p>
+<P><B>Update: Small Updates Janurary 31, 2005</B></P>
+<P align=left><img src="http://img.photobucket.com/albums/v292/Pikap0w3r/PikaAvy.bmp">&nbsp;&nbsp;&nbsp;Just a few things I did today. I made brand new awards that you all can apply for. The other 1's were VERY outdated... Anyone who already got an award from me can re apply, and I'll give you a link to the new 1's. Also the other thing I did was I added more information about Mew in the Red and Blue Legendaries Guide. There is now a glitch guide for getting Mew. Also, thank you guys for the 20,000 hits! ^_^<BR><BR>
+<BR><P align=left>Update by: <B>Pikap0w3r</B><img src="http://img79.exs.cx/img79/8167/pikachu17ix.png"</img>
+<BR><BR>--------------------------------------------------------------------</p>
+<P><B>Update: Got Free Layouts? Janurary 20, 2005</B></P>
+<P align=left><img src="http://img.photobucket.com/albums/v292/Pikap0w3r/PikaAvy.bmp">&nbsp;&nbsp;&nbsp;Hello everyone. Well as Fun Latias said in her last update, I did put up the Free Layouts page. I only have 1 layout on that page so far, but by all means go vist that page if you need a layout for your site. Fun Latias and I are going to be hard at work writing content for the Fire Red and Leaf Green sections this weekend. I even plan to start a HTML help page soon. Ok thats all for today.<BR><BR>
+<BR><P align=left>Update by: <B>Pikap0w3r</B><img src="http://img79.exs.cx/img79/8167/pikachu17ix.png"</img>
+<BR><BR>--------------------------------------------------------------------</p>
+<P><B>Update: New Pages? Can it be?! Janurary 16, 2005</B></P>
+<P align=left><img src="http://img12.exs.cx/img12/8950/flavy5tr.png">&nbsp;&nbsp;&nbsp;No. I didn't die. No, I wasn't on vacation. Yes, I was just away. -ahem- So, we have a new page set up [Free Avatars] and I made the avatars so that you can use them on MSN, or on any sort of forum [Just set it 90 x 90] and...yeah. There's going to be alot more, since I'm like on this artistic spazm, and I feel like using my MS paint for some reason..[been playing with MS paint for 4 days] I'm going to probably make avatars of more popular Pokemon before attempting the less popular ones. If you have any suggestions or sort, e-mail meh, or just tell meh in the Saybox. Oh, by the way, Pikap0w3r's going to make a new page for "Free Layouts" this week! =D So much freebies. Don't you love us? XD<BR><BR>
+<BR><P align=left>Update by: <B>Fun Latias</B>
+<BR><BR>--------------------------------------------------------------------</p>
+<P><B>Update: Minor Tweaks... Janurary 10, 2005</B></P>
+<P align=left><img src="http://img.photobucket.com/albums/v292/Pikap0w3r/PikaAvy.bmp">&nbsp;&nbsp;&nbsp;Just some minor things I did today. I did go back and look for spelling/grammer errors on about half of the site. (since alot of the pages haven't been updated in MONTHS) I was shocked to find many errors; epecically in my AAP sections. I will continue looking for errors tomorrow. I am thinking about adding a Fire Red, and Leaf Green section VERY soon when I get more time on my hands. Oh in other news we do have 1 new affiliate, and I have sent an e-mail to another site about affiliation. Phew... ok I'm done.<BR><BR>
+<BR><P align=left>Update by: <B>Pikap0w3r</B><img src="http://img79.exs.cx/img79/8167/pikachu17ix.png"</img>
+<BR><BR>--------------------------------------------------------------------</p>
+
+<P><B>Update: Yay! Janurary 9, 2005</B></P>
+<P align=left><img src="http://img.photobucket.com/albums/v292/Pikap0w3r/PikaAvy.bmp">&nbsp;&nbsp;&nbsp;Wow can you belive it? TWO updates in a row from me! o.o Erm.. anyway the POTM has FINALLY been updated. The POTM is now Raikou! I added some new (and better looking) buttons on the link to us page so affiliates change your buttons to the new one's please. Also I have finished EVERY single page on this site. Can you belive it?! It took me long enough... Now I am going to go back and revise some of the pages and add some new 1's soon!<BR><BR>
+<BR><P align=left>Update by: <B>Pikap0w3r</B><img src="http://img79.exs.cx/img79/8167/pikachu17ix.png"</img>
+<BR><BR>--------------------------------------------------------------------</p>
+
+
+
+
+
+</BODY>
+</HTML>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
