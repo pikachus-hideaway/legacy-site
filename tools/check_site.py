@@ -13,15 +13,17 @@ archive/, and reports:
   (d) byte-identical duplicates (same git blob hash)
   (e) served paths with uppercase, spaces, underscores, brackets or %
   (f) pages no other page links to (for information only)
+  (g) pages whose shared menu, sidebar, footer or marquee is out of date
+      (fix with: py -I tools/update_nav.py)
 
-Exit code is 1 if (a) or (b) has anything in it, otherwise 0.
+Exit code is 1 if (a), (b) or (g) has anything in it, otherwise 0.
 """
 import collections, html, os, posixpath, re, subprocess, sys, urllib.parse
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
-SKIP_TOP = ('tools/', 'archive/')
+SKIP_TOP = ('tools/', 'archive/', 'layout/shared/')  # shared/ parts are checked inside the pages
 SCAN_EXT = ('.html', '.htm', '.css', '.js')
 ASSET_EXT = ('.png', '.jpg', '.jpeg', '.gif', '.bmp', '.svg', '.ico', '.webp',
              '.css', '.js', '.woff', '.woff2', '.ttf', '.otf', '.eot',
@@ -222,9 +224,20 @@ def main():
     for p in orphans:
         print('    ' + p)
 
-    print('\nSUMMARY: broken=%d case=%d unused=%d duplicate-sets=%d odd-names=%d orphan-pages=%d'
-          % (len(set(broken)), len(set(case)), len(unused), len(dups), len(odd), len(orphans)))
-    return 1 if broken or case else 0
+    nav = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'update_nav.py'), '--check'],
+                         capture_output=True, text=True, encoding='utf-8')
+    stale = [l for l in nav.stdout.splitlines() if l.startswith(('out of date: ', 'PROBLEM: '))]
+    if nav.returncode and not stale:
+        stale = ['update_nav.py failed: ' + (nav.stderr.strip().splitlines() or ['no output'])[-1]]
+    print('\n(g) pages with an out-of-date menu/sidebar/footer/marquee: %d' % len(stale))
+    for l in stale:
+        print('    ' + l)
+    if stale:
+        print('    fix with: py -I tools/update_nav.py')
+
+    print('\nSUMMARY: broken=%d case=%d unused=%d duplicate-sets=%d odd-names=%d orphan-pages=%d out-of-date-pages=%d'
+          % (len(set(broken)), len(set(case)), len(unused), len(dups), len(odd), len(orphans), len(stale)))
+    return 1 if broken or case or stale else 0
 
 
 if __name__ == '__main__':

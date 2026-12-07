@@ -10,7 +10,8 @@ or `home.html` (the main page with the news) in any browser.
 
 ## What changed from the 2010 original
 
-- The PHP pages are now plain HTML. The shared header and footer are built into every page.
+- The PHP pages are now plain HTML. The shared menu, sidebar and footer are copied into every page
+  (see "Changing the menu, sidebar or footer" below).
 - Pages are sorted into folders (`games/`, `pokemon-101/`, `fan-submissions/`, `fun-stuff/`, `it-help/`)
   and every link was updated to match.
 - Text was converted to UTF-8 so "Pokémon" shows up correctly.
@@ -31,6 +32,26 @@ the Diamond/Pearl TM/HM list and the Latios/Latias page.
 
 `old-ph/2004/` holds the first version of the site (June 2004), recovered from the Wayback Machine
 (built by `tools/build_2004.py` from the raw captures in `tools/wayback-2004/`). It is linked from the Archives heading in the 6.0 left menu.
+
+## Changing the menu, sidebar or footer
+
+The left menu, the affiliates sidebar, the footer and the scrolling marquee each live in one file
+in `layout/shared/` (`menu.html`, `sidebar.html`, `footer.html`, `marquee.html`).
+Every 6.0 page has a copy of them between `<!-- BEGIN shared/... -->` and `<!-- END shared/... -->` markers.
+
+1. Edit the file in `layout/shared/`. Write links as if the page were in the top folder
+   (for example `games/natures.html`); the script adds `../` for pages in subfolders.
+2. From the repo root, run:
+
+   ```
+   py -I tools/update_nav.py
+   ```
+
+   It rewrites the marked sections in every page and says how many pages it updated.
+   Don't edit inside the markers on a page itself: the next run overwrites it.
+
+A new page gets the menu by adding the two marker lines (nothing between them) and running the script.
+`tools/check_site.py` warns if any page is out of date.
 
 ## Old Pikachu's Hideaway (2005-2007)
 
