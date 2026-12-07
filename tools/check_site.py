@@ -129,7 +129,8 @@ def refs_in_html(path, text):
                     yield page_dir, base + d.group(1)
 
 
-def main():
+def scan_site():
+    """Scan the site; return (files, site, scan, broken, case, used)."""
     files = git_files()
     tracked = set(files)
     lower = collections.defaultdict(list)
@@ -176,6 +177,11 @@ def main():
         for r in refs:
             for page in pages:
                 check(js, posixpath.dirname(page), r)
+    return files, site, scan, broken, case, used
+
+
+def main():
+    files, site, scan, broken, case, used = scan_site()
 
     print("Pikachu's Hideaway site check")
     print('scanned %d pages/styles/scripts, %d tracked site files\n' % (len(scan), len(site)))
