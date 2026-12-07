@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Rebuild Pikachu's Hideaway (2008-2010 PHP site) as a static HTML site."""
+"""Rebuild Pikachu's Hideaway (2008-2010 PHP site) as a static HTML site.
+
+Note (Dec 2026): most images and pages were renamed and sorted into folders after this
+script last ran. The old -> new names are in tools/cleanup/*.csv. The output paths this
+script derives from the PHP tree are the pre-cleanup names; only the few paths it names
+directly were updated. Do not run it over the repo: it would bring the old names back.
+"""
 import os, re, sys, shutil, html, unicodedata, posixpath, datetime, json
 from urllib.parse import unquote, quote
 
@@ -96,7 +102,7 @@ for s, t in files.items():
 by_base['index2.php'] = ['home.html']
 by_base['index.php'] = ['index.html']
 by_base['dark_splash_footer.png'] = ['splashes/dark-storm-footer.png']
-for g in ['layout/site.js', 'images/placeholder-lost.svg', 'missing-page.html']:
+for g in ['layout/site.js', 'images/site/placeholder-lost.svg', 'missing-page.html']:
     by_rel[g] = g
 for f in os.listdir(os.path.join(SRC, 'fnews/smillies')):
     by_rel['images/smilies/' + f.lower()] = 'images/smilies/' + f
@@ -141,7 +147,7 @@ def resolve_internal(path, page_src):
     return best
 
 
-PLACEHOLDER = 'images/placeholder-lost.svg'
+PLACEHOLDER = 'images/site/placeholder-lost.svg'
 
 
 def rewrite_url(url, page_src, page_dest, kind):
@@ -541,7 +547,7 @@ open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write('''<!DOCTYPE 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pikachu's Hideaway</title>
-<link rel="icon" href="images/browsericon.gif">
+<link rel="icon" href="images/site/browser-icon.gif">
 <script>
 // Like the old index.php: pick a random splash page each visit.
 var splashes = %s;
