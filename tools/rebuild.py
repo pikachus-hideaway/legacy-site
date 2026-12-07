@@ -405,7 +405,7 @@ def footer_html(menu_html):
 </div>
 <aside id="rightmenu">
 <p class="category">Affiliates</p>
-<img id="affie-button" data-base="siteimages/Buttons/Affiliates/" src="siteimages/Buttons/hover.jpg" width="88" height="31" alt=""><br><br>
+<img id="affie-button" src="siteimages/Buttons/hover.jpg" width="88" height="31" alt=""><br><br>
 %s
 <p class="affie-note">Most of these sites are gone now; links open archived copies.</p>
 <p class="category">Partner Sites</p>
