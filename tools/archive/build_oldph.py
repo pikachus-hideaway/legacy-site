@@ -1,3 +1,5 @@
+# HISTORICAL - do not run. Kept as a record of how old-ph/ was built in 2026.
+# old-ph/ is now edited by hand; paths in this script are no longer valid.
 """Build the Old Pikachu's Hideaway (2005-2007) as a static site.
 
 usage: python3 build_oldph.py <decoded Pages dir> <Old PH Images dir> <local image index tsv> <out dir>
@@ -6,6 +8,8 @@ The Pages dir must already be decoded from WordPad RTF (see dertf.py).
 import html, json, os, re, shutil, sys, urllib.parse
 
 SRC, IMGDIR, IMGINDEX, OUT = sys.argv[1:5]
+if os.path.isdir(OUT) and os.listdir(OUT):
+    sys.exit('refusing to run: %s exists and is not empty (this script deletes its output folder)' % OUT)
 WAYBACK = 'https://web.archive.org/web/2007/'
 LOG = {'missing_pages': {}, 'lost_images': {}, 'wayback': set(), 'emails_removed': 0}
 

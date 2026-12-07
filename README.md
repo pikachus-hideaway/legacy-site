@@ -31,3 +31,21 @@ the Diamond/Pearl TM/HM list and the Latios/Latias page.
 
 `old-ph/2004/` holds the first version of the site (June 2004), recovered from the Wayback Machine
 (built by `tools/build_2004.py` from the raw captures in `tools/wayback-2004/`). It is linked from the Archives heading in the 6.0 left menu.
+
+## Old Pikachu's Hideaway (2005-2007)
+
+`old-ph/` holds the 2005-2007 version of the site. It is now edited by hand.
+It was first generated in 2026 by `tools/archive/build_oldph.py`, with lost images swapped in by the
+`tools/archive/apply_*.py` scripts. Those scripts are archived as a record only: **do not run them**.
+`build_oldph.py` deletes and rebuilds the whole `old-ph/` folder, and its input paths no longer exist.
+
+## Checking links
+
+From the repo root, run:
+
+```
+py -I tools/check_site.py
+```
+
+It lists broken links, case mismatches (fine on Windows, broken on a web server),
+unused images, duplicate files and awkward file names. It exits with an error if any link is broken.

@@ -1,3 +1,5 @@
+# HISTORICAL - do not run. Kept as a record of how old-ph/ was built in 2026.
+# old-ph/ is now edited by hand; paths in this script are no longer valid.
 """Swap in lost news images recovered from the Wayback copy of pokemonelite2000.com (run from the repo root).
 
 usage: python tools/image-recovery/apply_pe2k.py [--dry-run]

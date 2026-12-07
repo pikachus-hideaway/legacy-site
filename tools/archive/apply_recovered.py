@@ -1,3 +1,5 @@
+# HISTORICAL - do not run. Kept as a record of how old-ph/ was built in 2026.
+# old-ph/ is now edited by hand; paths in this script are no longer valid.
 """Swap 'lost to time' placeholders for recovered images (run from the repo root).
 
 usage: python tools/image-recovery/apply_recovered.py [--dry-run]

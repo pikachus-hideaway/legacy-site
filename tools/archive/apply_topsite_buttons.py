@@ -1,3 +1,5 @@
+# HISTORICAL - do not run. Kept as a record of how old-ph/ was built in 2026.
+# old-ph/ is now edited by hand; paths in this script are no longer valid.
 """Swap the three lost top-site ranking buttons in old-ph for look-alike SVGs (run from the repo root).
 
 usage: python tools/image-recovery/apply_topsite_buttons.py [--dry-run]

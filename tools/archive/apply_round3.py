@@ -1,3 +1,5 @@
+# HISTORICAL - do not run. Kept as a record of how old-ph/ was built in 2026.
+# old-ph/ is now edited by hand; paths in this script are no longer valid.
 """Round 3 (run from the repo root): trainer-sprite stand-ins on the gym/Elite Four guides and the original
 Diamond/Pearl logos (recovered from the Wayback copy of pokemonelite2000.com) on gdnp.html.
 
