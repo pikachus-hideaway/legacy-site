@@ -1,0 +1,368 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta charset="utf-8">
+    <style>img.lost{border:0}img.lost:not([width]){max-width:48px}</style>
+    <script type="text/javascript">
+/*
+Gradual-Highlight Image Script II-
+By J. Mark Birenbaum (birenbau@ugrad.cs.ualberta.ca)
+Permission granted to Dynamicdrive.com to feature script in archive
+For full source to script, visit http://dynamicdrive.com
+*/
+
+nereidFadeObjects = new Object();
+nereidFadeTimers = new Object();
+
+/* object - image to be faded (actual object, not name);
+* destop - destination transparency level (ie 80, for mostly solid)
+* rate   - time in milliseconds between trasparency changes (best under 100)
+* delta  - amount of change each time (ie 5, for 5% change in transparency)
+*/
+
+function nereidFade(object, destOp, rate, delta){
+if (!document.all)
+return
+    if (object != "[object]"){  //do this so I can take a string too
+        setTimeout("nereidFade("+object+","+destOp+","+rate+","+delta+")",0);
+        return;
+    }
+
+    clearTimeout(nereidFadeTimers[object.sourceIndex]);
+
+    diff = destOp-object.filters.alpha.opacity;
+    direction = 1;
+    if (object.filters.alpha.opacity > destOp){
+        direction = -1;
+    }
+    delta=Math.min(direction*diff,delta);
+    object.filters.alpha.opacity+=direction*delta;
+
+    if (object.filters.alpha.opacity != 25){
+        nereidFadeObjects[object.sourceIndex]=object;
+        nereidFadeTimers[object.sourceIndex]=setTimeout("nereidFade(nereidFadeObjects["+object.sourceIndex+"],"+destOp+","+rate+","+delta+")",rate);
+    }
+}
+
+</script>
+    <title> Pikachu's Hideaway </title>
+    <link rel="stylesheet" type="text/css" href="layout/pichu.css">
+    <link rel="alternate stylesheet" type="text/css" href="layout/pika.css" title="nav1">
+    <link rel="alternate stylesheet" type="text/css" href="layout/pichu.css" title="nav2">
+    <link rel="alternate stylesheet" type="text/css" href="layout/plasma.css" title="nav3">
+    <script type="text/javascript" src="layout/styleswitcher.js">
+</script>
+  </head>
+  <body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+    <div id="bannerimg">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </div>
+    <!-- <TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+       <TR>
+                <TD>
+
+
+                         <IMG SRC="images/banners/layout-pichu-banner.gif" WIDTH=700 HEIGHT=500 ALT=""></TD>
+        </TR>
+        <TR>
+                
+
+        </TR>
+        </TABLE>
+
+-->
+    <div style="visibility:visible" id="marquee">
+      <font size="2"><b><!-- MARQUEE --> <marquee>Welcome to Pikachu's Hideaway! I'm your always always friendly ever cheerful webmaster Pikap0w3r along with ArticunoIce and Nick my two staff buddies! ------------------- <b>Quick News: </b> The games have all been put into one big section now. Just click on the game you want to view to access various pages on the game topic. This will help with loading time and make finding things here at PH ever more easier! ------------------- Our Fan Fiction section is soon to be re-done with a brand new layout! Please do submit your fan fiction to us by visiting <a href="https://web.archive.org/web/2007/http://www.freewebs.com/pikap0w3r2/PHFanFics/FicHome.htm" style="text-decoration: none;">here</a>. ------------------- Questions? Comments? Suggestions? No problem! I'm always open ears to anything you have to say about Pikachu's Hideaway! Just simply e-mail me by clicking <a style="TEXT-DECORATION: none" href="contact-removed.html"> <strong>here</strong></a>. ------------------- On behalf of all Pikachu's Hideaway staff, we hope you enjoy your stay here at Pikachu's Hideaway! </marquee></b></font>
+    </div>
+    <p align="center"> <font face="Verdana" size="2" color="#0066FF">&nbsp;</font> </p><font size="1"><br>
+    &nbsp;</font>
+    <div style="visibility:visible" id="marquee2">
+      <b>&nbsp;&nbsp; <!-- TEXT ABOVE MARQUEE --></b> <font size="2"><b>News Ticker :</b></font>
+    </div>
+    <div style="visibility:visible" id="pikajump">
+      <font size="1">&nbsp;&nbsp; <!-- Jumping Pikachu --> <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <img class="lost" title="This image was hosted elsewhere and is lost" border="0" src="layout/placeholder-lost.svg" width="100" height="134">&nbsp;</font>
+    </div>
+    <p> &nbsp; </p>
+    <div style="visibility:visible" id="leftnav">
+      <!-- LEFT NAVIGATION BEGINS HERE -->
+      <p class="title" align="center"> <b>Sitely</b> </p>
+      <p style="text-align: left"> <a href="index.html" style="text-decoration: none;"> Splash</a><br>
+      <a href="index2.html" style="text-decoration: none;"> News</a><br>
+      <a href="index3.html" style="text-decoration: none;"> Archived News</a><br>
+      <a href="site-faq.html" style="text-decoration: none;"> Site/E-mail FAQ</a><br>
+      <a href="about-us.html" style="text-decoration: none;"> About Us</a><br>
+      <a href="affiliates.html" style="text-decoration: none;"> Affiliate</a><br>
+      <a href="link-to-us.html" style="text-decoration: none;"> Link to Us</a><br>
+      <a href="contact-us.html" style="text-decoration: none;"> Contact Us</a><br>
+      <a href="awards-we-won.html" style="text-decoration: none;"> Awards we won</a><br>
+      <a href="win-our-award.html" style="text-decoration: none;"> Win Our Award</a><br>
+      <a href="credits.html" style="text-decoration: none;"> Credits</a><br>
+      <a href="https://web.archive.org/web/2007/http://z8.invisionfree.com/PH_Forums2/index.php?" style="text-decoration: none;"> Forums</a><br>
+      <a href="https://web.archive.org/web/2007/http://s10.invisionfree.com/PH_Forums/index.php?" style="text-decoration: none;"> Old Forums</a><br>
+      <a href="https://web.archive.org/web/2007/http://pikahideaway.pi.funpic.org/oekaki/index.php" style="text-decoration: none;"> Oekaki</a><br>
+      <a href="https://web.archive.org/web/2007/http://pub13.bravenet.com/guestbook/1066346072" style="text-decoration: none;"> Guestbook</a><br>
+      </p>
+      <p class="title" align="center"> <b>The Games</b> </p>
+      <p align="left"> <a href="guide-diamond-pearl.html" style="text-decoration: none;"> Diamond/Pearl</a><br>
+      <a href="guide-mystery-dungeon.html" style="text-decoration: none;"> Mystery Dungeon</a><br>
+      <a href="guide-emerald.html" style="text-decoration: none;"> Emerald</a><br>
+      <a href="guide-pokemon-dash.html" style="text-decoration: none;"> Dash</a><br>
+      <a href="guide-firered-leafgreen.html" style="text-decoration: none;"> Fire Red/Leaf Green</a><br>
+      <a href="guide-ruby-sapphire.html" style="text-decoration: none;"> Ruby and Sapphire</a><br>
+      <a href="guide-gold-silver.html" style="text-decoration: none;"> Gold and Silver</a><br>
+      <a href="guide-red-blue.html" style="text-decoration: none;"> Red and Blue</a><br>
+      </p>
+      <p class="title" align="center"> <b>Pokemon Anime</b> </p>
+      <p align="left"> <a href="episode-guide-1.html" style="text-decoration: none;"> Episode Guide</a><br>
+      <a href="episode-guide-6.html#writeups">Advanced Synopses</a> <br>
+      </p>
+      <p class="title" align="center"> <b>The Movies</b> </p>
+      <p align="left"> <a href="movie-01-mewtwo-strikes-back.html" style="text-decoration: none;"> Mewtwo Strikes Back</a><br>
+      <a href="movie-02-the-power-of-one.html" style="text-decoration: none;"> The Power of One</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Spell of the Unown</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Celebi Voice of the Forest</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Pokemon Heros</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Jirachi Wish Maker</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Destiny Deoxys</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Lucario and the Mystery of Mew</a><br>
+      </p>
+      <p class="title" align="center"> <b>Fun Stuff</b> </p>
+      <p align="left"> <a href="dont-click-here.html" style="text-decoration: none;"> DON'T CLICK HERE!</a><br>
+      <a href="fan-art.html" style="text-decoration: none;"> Fan Art</a><br>
+      <a href="https://web.archive.org/web/2007/http://www.freewebs.com/pikap0w3r2/PHFanFics/FicHome.htm" style="text-decoration: none;"> Fan Fiction</a><br>
+      <a href="sprites.html" style="text-decoration: none;"> Sprites</a><br>
+      <a href="sparky.html" style="text-decoration: none;"> Sparky</a><br>
+      <a href="skating-pikachu.html" style="text-decoration: none;"> Skating Pikachu</a><br>
+      <a href="catch-a-pikachu.html" style="text-decoration: none;"> Catch a Pikachu!<br>
+      </a> <a href="free-avatars.html" style="text-decoration: none;">Free Avatars</a><br>
+      <a href="free-layouts.html" style="text-decoration: none;"> Free Layouts</a><br>
+      <a href="free-banners.html" style="text-decoration: none;"> Free Banners</a> </p>
+      <p class="title" align="center"> <b>AAP</b> </p>
+      <p align="left"> <font face="verdana" size="1"><a href="anti-anti-pokemon-faq.html" style="text-decoration: none;"> FAQ</a><br>
+      <a href="my-opinions.html" style="text-decoration: none;"> My Opinions</a><br>
+      <a href="ap-counters.html" style="text-decoration: none;"> AP Counters</a><br>
+      <a href="parents-guide-to-pokemon.html" style="text-decoration: none;"> Parents guide to Pkmn</a></font> </p>
+      <p class="title" align="center"> <b>Saybox</b> </p>
+      <center>
+      </center>
+      <p class="title" align="center"> <b>Clubs</b> </p>
+      <p align="center"> <a href="https://web.archive.org/web/2007/http://www.dragonflycave.com/butterfree/stoptheflaming.aspx" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" style="filter:alpha(opacity=50)" onmouseover="nereidFade(this,100,50,5)" onmouseout="nereidFade(this,10, 50, 5)" border="0"></a> </p>
+      <p align="center"> <a href="https://web.archive.org/web/2007/http://dragonfree.conforums2.com/index.cgi?board=antianticlub" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=50)" onmouseover="nereidFade(this,100,50,5)" onmouseout="nereidFade(this,10, 50, 5)"></a> </p>
+      <p align="center"> <a href="https://web.archive.org/web/2007/http://www.witch-hunter.net/pikachu/index.php" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=50)" onmouseover="nereidFade(this,100,50,5)" onmouseout="nereidFade(this,10, 50, 5)"></a> </p>
+      <p align="left"> &nbsp; </p>
+    </div>
+    <div style="visibility:visible" id="rightnav">
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <p class="title" align="center"> <b>Style Switcher</b> </p>
+      <p style="text-align: center">
+      <select id="styleswitch" aria-label="Choose a site style" onchange="setActiveStyleSheet(this.value)">
+        <option value="nav3">Plasma v5</option>
+        <option value="nav2" selected>Cute Electric v4</option>
+        <option value="nav1">Ocean Blue v3</option>
+      </select>
+      </p>
+      <p class="title" align="center"> <b>Episodes</b> </p>
+      <center>
+        <font face="verdana" size="1"> <font size="2"> <font face="verdana" color="#000000"> <b>Next in Japan</b> </font><br>
+        <br>
+        </font> <img src="images/episodes/490.jpg" alt="Pachirisu VS Aipom! Pokemon Contest!" height="96" width="127"></font>
+      </center>
+      <p align="center"> <font size="1"><font color="#000000"><b>Episode # 490 </b> <br>
+      </font> </font> </p>
+      <p align="center"> <font size="2"><font color="#000000">Pachirisu VS Aipom! Pokemon Contest! <br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000"><b>03/08/07</b></font></font> </p>
+      <center>
+        <font size="2"> <font face="verdana" color="#000000"> <b>Recently in Japan</b></font><br>
+        <br>
+        </font> <img src="images/episodes/489.jpg" alt="The Strongest Magikarp and the Most Beautiful Feebas!!" height="96" width="127">
+      </center>
+      <p align="center"> <font size="1"><font color="#000000"><b>Episode # 489 </b><br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000">The Strongest Magikarp and the Most Beautiful Feebas!! <br>
+      </font></font> </p>
+      <p align="center"> <font size="2"> <font color="#000000"><b>03/01/07</b></font></font> </p>
+      <p align="center"> <font size="2"><font face="verdana" color="#000000"><b>Next in the USA</b> </font><br>
+      <br>
+      </font> <img src="images/episodes/469.jpg" alt="Following a Maiden's Voyage!" height="96" width="127"> </p>
+      <p align="center"> <font size="1"> <font color="#000000"><b>Episode # 467</b><br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000">Following a Maiden's Voyage! <br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000"><b>Summer 2007</b></font></font> </p>
+      <p align="center"> <font size="2"><font face="verdana" color="#000000"><b> Recently in the USA</b> </font><br>
+      <br>
+      </font> <img src="images/episodes/468.jpg" alt="Home is Where the Start Is!" height="96" width="127"> </p>
+      <p align="center"> <font size="1"> <font color="#000000"><b>Episode # 468</b><br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000">Home is Where the Start Is! <br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000"><b>03/03/07</b></font></font> </p>
+      <p class="title" align="center"> <b>Top Affiliates</b> </p>
+      <p style="text-align: center"> <font face="verdana" size="1"><a href="https://web.archive.org/web/2007/http://suta-raito.com" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" alt="*Suta-Raito* All Anime!" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://p.espace.free.fr/" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" alt="Pokemon Espace! Le site d'actualite et d'information Pokemon! La langue Francaise seulement!" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.dragonflycave.com" title="The Cave of Dragonflies" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" alt="TCoD" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.pichus-world.com" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" alt=":: Visit Pichus World -- The ultimate place for Pokemon" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://pokezam.com/index.php" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" alt="Visit PokeZam.com!" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.hostultra.com/~mewtwofan" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" alt="Mewtwofan's site vist now!" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.pokenightmare.com" style="text-decoration: none;"><img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.pkmon.net/" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" alt="Pkmon.Net!" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      </font> </p>
+      <p class="title" align="center"> <b>Normal Affiliates</b> </p>
+      <p style="text-align: center"> <font face="verdana" size="1"><a href="https://web.archive.org/web/2007/http://www.joeyandjolty.co.uk" style="text-decoration: none;"> Joey and Jolty's Home</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.pokevista.com" style="text-decoration: none;"> Pokevista</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://sapphiremilotic.net.tf/" style="text-decoration: none;"> Sapphire Milotic</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.mewstarisland.com" style="text-decoration: none;"> Mewstar Island</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.aquastarvalley.com/" style="text-decoration: none;"> Aquastar Valley</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://nightmarevalley.com" style="text-decoration: none;"> Valley of Nightmares</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.mewandmewtwo.co.nr" style="text-decoration: none;"> M2M Network</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.moonlightcaverns.com" style="text-decoration: none;"> Moonlight Caverns</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.galeofdarkness.net" style="text-decoration: none;"> Gale of Darkness</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://thor.sslcatacombnetworking.com/~surskitt/" style="text-decoration: none;"> Randomosity</a> </font> </p>
+      <p class="title" align="center"> <b>Topsites</b> </p>
+      <center>
+        <div id="scriptmenu">
+          <font size="1"> <a href="https://web.archive.org/web/2007/http://pichus-world.com/topsite/" style="text-decoration: none;"><img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" alt="Pichu's World Top 100" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5) "></a> <a href="https://web.archive.org/web/2007/http://ppntop50.com/in.php?id=308" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5) "></a> <a href="https://web.archive.org/web/2007/http://zapchu.ppntop50.com/in.php?id=558" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a> </font><br>
+        </div>
+      </center>
+      <p class="title" align="center"> <b>Networks</b> </p>
+      <center>
+        <a href="https://web.archive.org/web/2007/http://hostultra.com/~uncchris/network/index.php?id=index2" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a> <a title="The Joey and Jolty's Home Network" href="https://web.archive.org/web/2007/http://www.joeyandjolty.co.uk/network.html" target="_blank" style="text-decoration: none;"> <img class="lost" title="This image was hosted elsewhere and is lost" src="layout/placeholder-lost.svg" border="0" onmouseover="nereidFade(this,100,30,5)" style="filter:alpha(opacity=25)" onmouseout="nereidFade(this,10, 50, 5)"></a>
+      </center>
+      <p class="title" align="center"> <b>Stats</b> </p>
+      <center>
+        <!-- Start Bravenet.com Service Code --> <!-- End Bravenet.com Service Code --> online
+      </center>
+      <p class="title" align="center"> <b>Disclaimer</b> </p>
+      <center>
+        <font face="Times New Roman"> Copyright 2004-2007 Pikachu's Hideaway.</font>
+        <p> Layout design by <a href="contact-removed.html" style="text-decoration: none;"> Pinkie</a>, <a href="https://web.archive.org/web/2007/http://pichusworld.qn.com" style="text-decoration: none;"> (www)</a>. This layout cannot be re-distributed nor used by any other site apart from Pikachu's Hideaway. Action will be taken against layout theft. </p>
+        <p> This a fan site created by Pikap0w3r, and Fun Latias. Pokemon is a product of Nintendo, and this site is in no way affiliated by them. Pokemon videos are copywrited to 4 Kids Entertainment and Pokemon USA and in no way affiliated with Pikachu's Hideaway.<br>
+        1995-2007 Nintendo/Gamefreak </p>
+        <p> The big Pikachu in version three layout is from <a href="https://web.archive.org/web/2007/http://www.ktf-split.hr/~eni/goran/pokemon/025.html" style="text-decoration: none;"> here</a>. Guestbook Pikachu is from <a href="https://web.archive.org/web/2007/http://PokemonAholic.com" style="text-decoration: none;"> here</a>. Most anime pictures used are either from <a href="https://web.archive.org/web/2007/http://pokenightmare.com" style="text-decoration: none;"> Pokemon Nightmare</a> or <a href="https://web.archive.org/web/2007/http://pkmn-source.net" style="text-decoration: none;"> Pokemon Source</a>. Some news images used by my staff may be from <a href="https://web.archive.org/web/2007/http://pokemonelite2000.com" style="text-decoration: none;"> Pokemon Elite 2000</a>. </p>
+      </center>
+      <p> <!-- NAVIGATION ENDS HERE --> </p>
+    </div>
+    <div style="visibility:visible" id="content">
+      <!-- do not edit above -->
+      <p class="title" align="center"><b> Mewtwo Strikes Back </b></p>
+      <p class="title" align="center"><b>General Information</b></p>
+      <center>
+        <img src="images/boxart/box-movie-01-mewtwo-strikes-back.jpg">
+      </center>
+      <p> <b>Date Released (USA):</b> November 12, 1999</p>
+      <p> <b>Directed By:</b> Michael Haigney, Kunihiko Yuyama</p>
+      <p> <b>Run Time:</b> 75 Minutes (US Version)</p>
+      <p> <b>Pikachu Short:</b> Pikachu's Summer Vacation</p>
+      <p> <b>Plot Outline:</b> Scientists genetically create a new Pokemon, Mewtwo, but the results are horrific and disastrous. </p>
+      <p> <b>Star Pokemon:</b> Mewtwo, Mew <img src="images/sprites/rse-150.gif" alt="Mewtwo"> <img src="images/sprites/rse-151.gif" alt="Mew"> </p>
+      <p> <b>Other Info:</b> </p>
+      <p>This was the first Pokemon movie to hit the US and wow did it make a huge impact on not only the Pokemon world but also for movies. This was the first anime film ever to gross over $30 million dollars in ticket sales beating out the film <i>"Titanic"</i> in only the first week!</p>
+      <p> <b>Personal Notes:</b> I remember this one well. I was 10 and my friend and I were lucky to be able to see this awesome movie two days after it was out. It's my favorite Pokemon movie of them all still today.</p>
+      <p class="title" align="center"><b>Summary</b></p>
+      <p>A group of scientists have been working in a secret laboratory, attempting to create the strongest Pokemon yet in existence. For this, they have taken DNA from a fossilized hair sample of the legendary Pokemon Mew, using the elusive creature's genetic code to bio-engineer Mewtwo. And his scientists succeeded...a little too well. Mewtwo was created and destroyed the lab in search of its purpose in the world. Giovanni, leader of Team Rocket lands on the destroyed island to find Mewtwo. He offered to help Mewtwo with his purpose. He had Mewtwo fight battles in his Gym; never losing any of them but Mewtwo still wants to know his purpose. When Giovanni tells Mewtwo that his only purpose is to obey humans, he becomes enraged and begins to destroy the gym. He jets off to the island from where he was created to find his purpose for himself... </p>
+      <p>We see Ash and friends getting ready to eat lunch as a trainer comes up and requests a battle with Ash the credits roll on screen as Ash takes down the trainer's Donphan and Machamp with Bulbasaur and Pikachu. Team Rocket look off in the distance as they are also attempting to cook lunch.</p>
+      <p>Mewtwo looks on at this battle Ash is having through a camera with the help of what appears to be nurse Joy how has been possessed by Mewtwo sends out invitations to some of the best trainers that he spies on in his battle stadium he developed over the destroyed Pokemon lab from which he was created. Ash and company receive one of those invitations from a Dragonite. They accept and head for the harbor where they would cross the sea to new island. At the harbor, Officer Jenny is redirecting people because of a very bad sea storm taking place. Officer Jenny tries to convince other trainers there who are trying to get to New Island that it's not safe to cross to water to the New island. However some trainers fly onward to the new island anyway even after Officer Jenny threatened to arrest them. Meanwhile Ash and Company sees a boat with Team Rocket in disguise posing as Vikings. They offer to take them to New Island. As they make their way across the sea, they get hit harder and harder with waves. Team Rocket's disguises get washed away during one hit. Before any of them get time to react, they all get thrown over board. Ash and Company manage to use their water Pokemon to continue on to New Island where Nurse Joy greets them at the entrance. Team Rocket later washes ashore afloat with Weezing.</p>
+      <p>Once there Ash and three other trainers who flew over the storm are told by Nurse Joy to wait here and see her "master" (Mewtwo) Mewtwo does show up in impressive fashion, takes Nurse Joy out his control and gives a speech about how all how Pokemon can never live side by side with humans and trained Pokemon are like slaves to humans. Pikachu tries to explain to Mewtwo how Ash is his friend. Mewtwo doesn't believe Pikachu and sends him flying across the room! Ash catches Pikachu. Mewtwo then battles with them and defeats all the Pokemon Ash and the three other trainers had to battle against Mewtwo! Shockingly afterwards, Mewtwo captures all their Pokemon into black Poke Balls to make clones of them! Ash tries to save his Pikachu tries to run from to Black Poke Balls, but they both end up falling into the cloning machine below! They get sent to a machine which Team Rocket had stumbled upon earlier after washing ashore. The Machine overloads however and explodes! The explosion sends the Black Poke Balls open and the Pokemon return to their Trainers. However the Pokemon still were cloned and show up on Mewtwo's side.</p>
+      <p>Ash tries to fight back against Mewtwo but fails several times when he is flown back towards a wall with a psychic attack. Out of nowhere, Mew shows up and saves Ash! Mew and Mewtwo begin a massive battle along with the cloned Pokemon and their real counterparts. The fighting is gorilla like brutality; not how a Pokemon battle would be. Pikachu refuses to fight his cloned partner no matter what the cloned Pikachu does to him. Everyone remarks how wrong it is for Pokemon to fight in sort of way: to the death. The Pokemon all become exhausted and can barely go on.</p>
+      <p>Mew and Mewtwo however prepare to end this once and for all with a final attack. Ash leaps into the way and gets turned into stone! Pikachu desperately tries to revive him with shock attacks but has no luck. The Pokemon begin to cry seeing how Ash sacrificed himself for them. The gathering of tears brings Ash back to life. Mewtwo realizes how Ash sacrificed himself and hovers into the sky with his cloned Pokemon saying he will never forget what happened here and these events should be forgotten.</p>
+      <p>Everyone finds themselves back at the harbor they used to reach the new island. They don't remember anything. Nurse Joy can be seen directing trainers to shelter from the storm. The storm suddenly clears however. Then Ash spots Mew in the sky which he can't quite identify. He remarks how he saw a rare Pokemon in the sky on the first day of his journey. Team Rocket meanwhile find themselves on an empty island in paradise as they call it remembering not a thing as well of the amazing events they experienced with the battle of Mewtwo and Mew...</p>
+      <p align="left"> Written by: <b>Pikap0w3r</b> </p>
+      <p class="title" align="center"><b>Images</b></p>
+      <center>
+        <img src="images/movies/mewtwo-strikes-back-1.jpg" alt="Mewtwo, breaking free of his captive state in the lab in which he was created from Mew's DNA."><br>
+        <p><font face="Times New Roman"><i>Mewtwo, breaking free of his captive state in the lab in which he was created from Mew's DNA. </i></font></p>
+        <img src="images/movies/mewtwo-strikes-back-2.jpg" alt="Ash with Pikachu after Mewtwo's phychic attack.">
+        <p><font face="Times New Roman"><i>Ash with Pikachu after Mewtwo's phychic attack. </i></font></p>
+        <img src="images/movies/mewtwo-strikes-back-3.jpg" alt="A cloned Charizard emerging from the cloning machine.">
+        <p><font face="Times New Roman"><i>A cloned Charizard emerging from the cloning machine. </i></font></p>
+      </center>
+      <p align="center"><font face="Times New Roman"><b><i>Images copyright Warner Bros. Pictures 1999. 4Kids Entertainment</i></b></font></p>
+      <!--do not edit below -->
+    </div>
+    <!-- restored-archive badge (added 2026) -->
+    <div style="position:fixed;right:6px;bottom:6px;z-index:99;font:11px Verdana,sans-serif;background:#fffbe0;border:1px solid #4067FF;border-radius:6px;padding:4px 8px;opacity:.92">
+      Restored archive of the old Pikachu's Hideaway (2005–2007) · <a href="../index.html" style="color:#4067FF">go to v6.0</a>
+    </div>
+  </body>
+</html>

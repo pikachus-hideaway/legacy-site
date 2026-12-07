@@ -1,0 +1,398 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta charset="utf-8">
+    <style>img.lost{border:0}img.lost:not([width]){max-width:48px}</style>
+    <script type="text/javascript">
+/*
+Gradual-Highlight Image Script II-
+By J. Mark Birenbaum (birenbau@ugrad.cs.ualberta.ca)
+Permission granted to Dynamicdrive.com to feature script in archive
+For full source to script, visit http://dynamicdrive.com
+*/
+
+nereidFadeObjects = new Object();
+nereidFadeTimers = new Object();
+
+/* object - image to be faded (actual object, not name);
+* destop - destination transparency level (ie 80, for mostly solid)
+* rate   - time in milliseconds between trasparency changes (best under 100)
+* delta  - amount of change each time (ie 5, for 5% change in transparency)
+*/
+
+function nereidFade(object, destOp, rate, delta){
+if (!document.all)
+return
+    if (object != "[object]"){  //do this so I can take a string too
+        setTimeout("nereidFade("+object+","+destOp+","+rate+","+delta+")",0);
+        return;
+    }
+
+    clearTimeout(nereidFadeTimers[object.sourceIndex]);
+
+    diff = destOp-object.filters.alpha.opacity;
+    direction = 1;
+    if (object.filters.alpha.opacity > destOp){
+        direction = -1;
+    }
+    delta=Math.min(direction*diff,delta);
+    object.filters.alpha.opacity+=direction*delta;
+
+    if (object.filters.alpha.opacity != 25){
+        nereidFadeObjects[object.sourceIndex]=object;
+        nereidFadeTimers[object.sourceIndex]=setTimeout("nereidFade(nereidFadeObjects["+object.sourceIndex+"],"+destOp+","+rate+","+delta+")",rate);
+    }
+}
+
+</script>
+    <title> Pikachu's Hideaway </title>
+    <link rel="stylesheet" type="text/css" href="layout/pichu.css">
+    <link rel="alternate stylesheet" type="text/css" href="layout/pika.css" title="nav1">
+    <link rel="alternate stylesheet" type="text/css" href="layout/pichu.css" title="nav2">
+    <link rel="alternate stylesheet" type="text/css" href="layout/plasma.css" title="nav3">
+    <script type="text/javascript" src="layout/styleswitcher.js">
+</script>
+  </head>
+  <body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+    <div id="bannerimg">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </div>
+    <!-- <TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+       <TR>
+                <TD>
+
+
+                         <IMG SRC="images/banners/layout-pichu-banner.gif" WIDTH=700 HEIGHT=500 ALT=""></TD>
+        </TR>
+        <TR>
+                
+
+        </TR>
+        </TABLE>
+
+-->
+    <div style="visibility:visible" id="marquee">
+      <font size="2"><b><!-- MARQUEE --> <marquee>Welcome to Pikachu's Hideaway! I'm your always always friendly ever cheerful webmaster Pikap0w3r along with ArticunoIce and Nick my two staff buddies! ------------------- <b>Quick News: </b> The games have all been put into one big section now. Just click on the game you want to view to access various pages on the game topic. This will help with loading time and make finding things here at PH ever more easier! ------------------- Our Fan Fiction section is soon to be re-done with a brand new layout! Please do submit your fan fiction to us by visiting <a href="https://web.archive.org/web/2007/http://www.freewebs.com/pikap0w3r2/PHFanFics/FicHome.htm" style="text-decoration: none;">here</a>. ------------------- Questions? Comments? Suggestions? No problem! I'm always open ears to anything you have to say about Pikachu's Hideaway! Just simply e-mail me by clicking <a style="TEXT-DECORATION: none" href="contact-removed.html"> <strong>here</strong></a>. ------------------- On behalf of all Pikachu's Hideaway staff, we hope you enjoy your stay here at Pikachu's Hideaway! </marquee></b></font>
+    </div>
+    <p align="center"> <font face="Verdana" size="2" color="#0066FF">&nbsp;</font> </p><font size="1"><br>
+    &nbsp;</font>
+    <div style="visibility:visible" id="marquee2">
+      <b>&nbsp;&nbsp; <!-- TEXT ABOVE MARQUEE --></b> <font size="2"><b>News Ticker :</b></font>
+    </div>
+    <div style="visibility:visible" id="pikajump">
+      <font size="1">&nbsp;&nbsp; <!-- Jumping Pikachu --> <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <img border="0" src="images/recovered/802b72eb.gif" width="100" height="134">&nbsp;</font>
+    </div>
+    <p> &nbsp; </p>
+    <div style="visibility:visible" id="leftnav">
+      <!-- LEFT NAVIGATION BEGINS HERE -->
+      <p class="title" align="center"> <b>Sitely</b> </p>
+      <p style="text-align: left"> <a href="index.html" style="text-decoration: none;"> Splash</a><br>
+      <a href="index2.html" style="text-decoration: none;"> News</a><br>
+      <a href="index3.html" style="text-decoration: none;"> Archived News</a><br>
+      <a href="site-faq.html" style="text-decoration: none;"> Site/E-mail FAQ</a><br>
+      <a href="about-us.html" style="text-decoration: none;"> About Us</a><br>
+      <a href="affiliates.html" style="text-decoration: none;"> Affiliate</a><br>
+      <a href="link-to-us.html" style="text-decoration: none;"> Link to Us</a><br>
+      <a href="contact-us.html" style="text-decoration: none;"> Contact Us</a><br>
+      <a href="awards-we-won.html" style="text-decoration: none;"> Awards we won</a><br>
+      <a href="win-our-award.html" style="text-decoration: none;"> Win Our Award</a><br>
+      <a href="credits.html" style="text-decoration: none;"> Credits</a><br>
+      <a href="https://web.archive.org/web/2007/http://z8.invisionfree.com/PH_Forums2/index.php?" style="text-decoration: none;"> Forums</a><br>
+      <a href="https://web.archive.org/web/2007/http://s10.invisionfree.com/PH_Forums/index.php?" style="text-decoration: none;"> Old Forums</a><br>
+      <a href="https://web.archive.org/web/2007/http://pikahideaway.pi.funpic.org/oekaki/index.php" style="text-decoration: none;"> Oekaki</a><br>
+      <a href="https://web.archive.org/web/2007/http://pub13.bravenet.com/guestbook/1066346072" style="text-decoration: none;"> Guestbook</a><br>
+      </p>
+      <p class="title" align="center"> <b>The Games</b> </p>
+      <p align="left"> <a href="guide-diamond-pearl.html" style="text-decoration: none;"> Diamond/Pearl</a><br>
+      <a href="guide-mystery-dungeon.html" style="text-decoration: none;"> Mystery Dungeon</a><br>
+      <a href="guide-emerald.html" style="text-decoration: none;"> Emerald</a><br>
+      <a href="guide-pokemon-dash.html" style="text-decoration: none;"> Dash</a><br>
+      <a href="guide-firered-leafgreen.html" style="text-decoration: none;"> Fire Red/Leaf Green</a><br>
+      <a href="guide-ruby-sapphire.html" style="text-decoration: none;"> Ruby and Sapphire</a><br>
+      <a href="guide-gold-silver.html" style="text-decoration: none;"> Gold and Silver</a><br>
+      <a href="guide-red-blue.html" style="text-decoration: none;"> Red and Blue</a><br>
+      </p>
+      <p class="title" align="center"> <b>Pokemon Anime</b> </p>
+      <p align="left"> <a href="episode-guide-1.html" style="text-decoration: none;"> Episode Guide</a><br>
+      <a href="episode-guide-6.html#writeups">Advanced Synopses</a> <br>
+      </p>
+      <p class="title" align="center"> <b>The Movies</b> </p>
+      <p align="left"> <a href="movie-01-mewtwo-strikes-back.html" style="text-decoration: none;"> Mewtwo Strikes Back</a><br>
+      <a href="movie-02-the-power-of-one.html" style="text-decoration: none;"> The Power of One</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Spell of the Unown</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Celebi Voice of the Forest</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Pokemon Heros</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Jirachi Wish Maker</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Destiny Deoxys</a><br>
+      <a href="missing-page.html" style="text-decoration: none;"> Lucario and the Mystery of Mew</a><br>
+      </p>
+      <p class="title" align="center"> <b>Fun Stuff</b> </p>
+      <p align="left"> <a href="dont-click-here.html" style="text-decoration: none;"> DON'T CLICK HERE!</a><br>
+      <a href="fan-art.html" style="text-decoration: none;"> Fan Art</a><br>
+      <a href="https://web.archive.org/web/2007/http://www.freewebs.com/pikap0w3r2/PHFanFics/FicHome.htm" style="text-decoration: none;"> Fan Fiction</a><br>
+      <a href="sprites.html" style="text-decoration: none;"> Sprites</a><br>
+      <a href="sparky.html" style="text-decoration: none;"> Sparky</a><br>
+      <a href="skating-pikachu.html" style="text-decoration: none;"> Skating Pikachu</a><br>
+      <a href="catch-a-pikachu.html" style="text-decoration: none;"> Catch a Pikachu!<br>
+      </a> <a href="free-avatars.html" style="text-decoration: none;">Free Avatars</a><br>
+      <a href="free-layouts.html" style="text-decoration: none;"> Free Layouts</a><br>
+      <a href="free-banners.html" style="text-decoration: none;"> Free Banners</a> </p>
+      <p class="title" align="center"> <b>AAP</b> </p>
+      <p align="left"> <font face="verdana" size="1"><a href="anti-anti-pokemon-faq.html" style="text-decoration: none;"> FAQ</a><br>
+      <a href="my-opinions.html" style="text-decoration: none;"> My Opinions</a><br>
+      <a href="ap-counters.html" style="text-decoration: none;"> AP Counters</a><br>
+      <a href="parents-guide-to-pokemon.html" style="text-decoration: none;"> Parents guide to Pkmn</a></font> </p>
+      <p class="title" align="center"> <b>Saybox</b> </p>
+      <center>
+      </center>
+      <p class="title" align="center"> <b>Clubs</b> </p>
+      <p align="center"> <a href="https://web.archive.org/web/2007/http://www.dragonflycave.com/butterfree/stoptheflaming.aspx" style="text-decoration: none;"> <img src="images/recovered/antiflame.gif" style="filter:alpha(opacity=50)" onmouseover="nereidFade(this,100,50,5)" onmouseout="nereidFade(this,10, 50, 5)" border="0"></a> </p>
+      <p align="center"> <a href="https://web.archive.org/web/2007/http://dragonfree.conforums2.com/index.cgi?board=antianticlub" style="text-decoration: none;"> <img src="images/recovered/antianticlub.gif" border="0" style="filter:alpha(opacity=50)" onmouseover="nereidFade(this,100,50,5)" onmouseout="nereidFade(this,10, 50, 5)"></a> </p>
+      <p align="center"> <a href="https://web.archive.org/web/2007/http://www.witch-hunter.net/pikachu/index.php" style="text-decoration: none;"> <img src="images/recovered/50x50-1.gif" border="0" style="filter:alpha(opacity=50)" onmouseover="nereidFade(this,100,50,5)" onmouseout="nereidFade(this,10, 50, 5)"></a> </p>
+      <p align="left"> &nbsp; </p>
+    </div>
+    <div style="visibility:visible" id="rightnav">
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <p class="title" align="center"> <b>Style Switcher</b> </p>
+      <p style="text-align: center">
+      <select id="styleswitch" aria-label="Choose a site style" onchange="setActiveStyleSheet(this.value)">
+        <option value="nav3">Plasma v5</option>
+        <option value="nav2" selected>Cute Electric v4</option>
+        <option value="nav1">Ocean Blue v3</option>
+      </select>
+      </p>
+      <p class="title" align="center"> <b>Episodes</b> </p>
+      <center>
+        <font face="verdana" size="1"> <font size="2"> <font face="verdana" color="#000000"> <b>Next in Japan</b> </font><br>
+        <br>
+        </font> <img src="images/episodes/490.jpg" alt="Pachirisu VS Aipom! Pokemon Contest!" height="96" width="127"></font>
+      </center>
+      <p align="center"> <font size="1"><font color="#000000"><b>Episode # 490 </b> <br>
+      </font> </font> </p>
+      <p align="center"> <font size="2"><font color="#000000">Pachirisu VS Aipom! Pokemon Contest! <br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000"><b>03/08/07</b></font></font> </p>
+      <center>
+        <font size="2"> <font face="verdana" color="#000000"> <b>Recently in Japan</b></font><br>
+        <br>
+        </font> <img src="images/episodes/489.jpg" alt="The Strongest Magikarp and the Most Beautiful Feebas!!" height="96" width="127">
+      </center>
+      <p align="center"> <font size="1"><font color="#000000"><b>Episode # 489 </b><br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000">The Strongest Magikarp and the Most Beautiful Feebas!! <br>
+      </font></font> </p>
+      <p align="center"> <font size="2"> <font color="#000000"><b>03/01/07</b></font></font> </p>
+      <p align="center"> <font size="2"><font face="verdana" color="#000000"><b>Next in the USA</b> </font><br>
+      <br>
+      </font> <img src="images/episodes/469.jpg" alt="Following a Maiden's Voyage!" height="96" width="127"> </p>
+      <p align="center"> <font size="1"> <font color="#000000"><b>Episode # 467</b><br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000">Following a Maiden's Voyage! <br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000"><b>Summer 2007</b></font></font> </p>
+      <p align="center"> <font size="2"><font face="verdana" color="#000000"><b> Recently in the USA</b> </font><br>
+      <br>
+      </font> <img src="images/episodes/468.jpg" alt="Home is Where the Start Is!" height="96" width="127"> </p>
+      <p align="center"> <font size="1"> <font color="#000000"><b>Episode # 468</b><br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000">Home is Where the Start Is! <br>
+      </font></font> </p>
+      <p align="center"> <font size="2"><font color="#000000"><b>03/03/07</b></font></font> </p>
+      <p class="title" align="center"> <b>Top Affiliates</b> </p>
+      <p style="text-align: center"> <font face="verdana" size="1"><a href="https://web.archive.org/web/2007/http://suta-raito.com" style="text-decoration: none;"> <img alt="*Suta-Raito* All Anime!" src="images/recovered/srpokebutton.gif" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://p.espace.free.fr/" style="text-decoration: none;"> <img alt="Pokemon Espace! Le site d'actualite et d'information Pokemon! La langue Francaise seulement!" src="images/recovered/bouton-1.jpg" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.dragonflycave.com" title="The Cave of Dragonflies" style="text-decoration: none;"> <img alt="TCoD" src="images/recovered/psbuttonb7.gif" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.pichus-world.com" style="text-decoration: none;"> <img alt=":: Visit Pichus World -- The ultimate place for Pokemon" src="images/recovered/pichubutton.gif" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://pokezam.com/index.php" style="text-decoration: none;"> <img alt="Visit PokeZam.com!" src="images/recovered/1ae6.gif" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.hostultra.com/~mewtwofan" style="text-decoration: none;"> <img alt="Mewtwofan's site vist now!" src="images/recovered/mewtwofan.bmp" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.pokenightmare.com" style="text-decoration: none;"><img src="images/recovered/button.png" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.pkmon.net/" style="text-decoration: none;"> <img alt="Pkmon.Net!" src="images/recovered/pkmonbuttoneb6.png" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a><br>
+      </font> </p>
+      <p class="title" align="center"> <b>Normal Affiliates</b> </p>
+      <p style="text-align: center"> <font face="verdana" size="1"><a href="https://web.archive.org/web/2007/http://www.joeyandjolty.co.uk" style="text-decoration: none;"> Joey and Jolty's Home</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.pokevista.com" style="text-decoration: none;"> Pokevista</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://sapphiremilotic.net.tf/" style="text-decoration: none;"> Sapphire Milotic</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.mewstarisland.com" style="text-decoration: none;"> Mewstar Island</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.aquastarvalley.com/" style="text-decoration: none;"> Aquastar Valley</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://nightmarevalley.com" style="text-decoration: none;"> Valley of Nightmares</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.mewandmewtwo.co.nr" style="text-decoration: none;"> M2M Network</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.moonlightcaverns.com" style="text-decoration: none;"> Moonlight Caverns</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://www.galeofdarkness.net" style="text-decoration: none;"> Gale of Darkness</a><br>
+      <br>
+      <a href="https://web.archive.org/web/2007/http://thor.sslcatacombnetworking.com/~surskitt/" style="text-decoration: none;"> Randomosity</a> </font> </p>
+      <p class="title" align="center"> <b>Topsites</b> </p>
+      <center>
+        <div id="scriptmenu">
+          <font size="1"> <a href="https://web.archive.org/web/2007/http://pichus-world.com/topsite/" style="text-decoration: none;"><img src="images/topsite/pichusworld-top100.svg" width="88" height="31" alt="Pichu&#39;s World Top 100" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5) "></a> <a href="https://web.archive.org/web/2007/http://ppntop50.com/in.php?id=308" style="text-decoration: none;"> <img src="images/topsite/ppn-top50.svg" width="88" height="31" alt="PPN Top 50" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5) "></a> <a href="https://web.archive.org/web/2007/http://zapchu.ppntop50.com/in.php?id=558" style="text-decoration: none;"> <img src="images/topsite/zapchu-top50.svg" width="88" height="31" alt="Zapchu&#39;s Top 50" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a> </font><br>
+        </div>
+      </center>
+      <p class="title" align="center"> <b>Networks</b> </p>
+      <center>
+        <a href="https://web.archive.org/web/2007/http://hostultra.com/~uncchris/network/index.php?id=index2" style="text-decoration: none;"> <img src="images/recovered/net.bmp" border="0" style="filter:alpha(opacity=25)" onmouseover="nereidFade(this,100,30,5)" onmouseout="nereidFade(this,10, 50, 5)"></a> <a title="The Joey and Jolty's Home Network" href="https://web.archive.org/web/2007/http://www.joeyandjolty.co.uk/network.html" target="_blank" style="text-decoration: none;"> <img src="images/recovered/jjhn5.png" border="0" onmouseover="nereidFade(this,100,30,5)" style="filter:alpha(opacity=25)" onmouseout="nereidFade(this,10, 50, 5)"></a>
+      </center>
+      <p class="title" align="center"> <b>Stats</b> </p>
+      <center>
+        <!-- Start Bravenet.com Service Code --> <!-- End Bravenet.com Service Code --> online
+      </center>
+      <p class="title" align="center"> <b>Disclaimer</b> </p>
+      <center>
+        <font face="Times New Roman"> Copyright 2004-2007 Pikachu's Hideaway.</font>
+        <p> Layout design by <a href="contact-removed.html" style="text-decoration: none;"> Pinkie</a>, <a href="https://web.archive.org/web/2007/http://pichusworld.qn.com" style="text-decoration: none;"> (www)</a>. This layout cannot be re-distributed nor used by any other site apart from Pikachu's Hideaway. Action will be taken against layout theft. </p>
+        <p> This a fan site created by Pikap0w3r, and Fun Latias. Pokemon is a product of Nintendo, and this site is in no way affiliated by them. Pokemon videos are copywrited to 4 Kids Entertainment and Pokemon USA and in no way affiliated with Pikachu's Hideaway.<br>
+        1995-2007 Nintendo/Gamefreak </p>
+        <p> The big Pikachu in version three layout is from <a href="https://web.archive.org/web/2007/http://www.ktf-split.hr/~eni/goran/pokemon/025.html" style="text-decoration: none;"> here</a>. Guestbook Pikachu is from <a href="https://web.archive.org/web/2007/http://PokemonAholic.com" style="text-decoration: none;"> here</a>. Most anime pictures used are either from <a href="https://web.archive.org/web/2007/http://pokenightmare.com" style="text-decoration: none;"> Pokemon Nightmare</a> or <a href="https://web.archive.org/web/2007/http://pkmn-source.net" style="text-decoration: none;"> Pokemon Source</a>. Some news images used by my staff may be from <a href="https://web.archive.org/web/2007/http://pokemonelite2000.com" style="text-decoration: none;"> Pokemon Elite 2000</a>. </p>
+      </center>
+      <p> <!-- NAVIGATION ENDS HERE --> </p>
+    </div>
+    <div style="visibility:visible" id="content">
+      <!-- do not edit above -->
+      <p class="title" align="center"><b> The Power of One </b></p>
+      <p class="title" align="center"><b>General Information</b></p>
+      <center>
+        <img src="images/boxart/box-movie-02-the-power-of-one.jpg">
+      </center>
+      <p> <b>Date Released (USA):</b> July 21, 2000</p>
+      <p> <b>Directed By:</b> Kunihiko Yuyama, Michael Haigney</p>
+      <p> <b>Run Time:</b> 97 minutes</p>
+      <p> <b>Pikachu Short:</b> Pikachu's Rescue Adventure</p>
+      <p> <b>Plot Outline:</b> A strange man is out to capture the legendary titans of ice, fire, and lightening so he can awaken the beast of the sea, Lugia. Due to this, the natural balance becomes destroyed and the world goes through chaos. </p>
+      <p> <b>Star Pokemon:</b> <img src="images/sprites/frlg-146.png"> <img src="images/sprites/frlg-145.png"> <img src="images/sprites/frlg-144.png"> <img src="images/sprites/rs-384.gif"> </p>
+      <p> <b>Personal Notes:</b> </p>
+      <p> Ahh, yes, well, this is one of my favorite movies of the Pokemon series.</p>
+      <p>I remember when my friend first showed it to me. I loved it! Almost everyday we'd watch it. I soon bought a copy later on. He was quite glad that I wasn't always bugging him to watch it. x3 </p>
+      <p>It was my second Pokemon movie that I'd seen(Mewtwo Returns being my first.). Even though I don't really watch it much anymore, it's still my absolute favorite out of the whole series.</p>
+      <p class="title" align="center"><b>Summary</b></p>
+      <p> The movie starts out with this weird man stating that he is searching for the legendary titans of ice, fire, and lightening. When he has them captured, he'll be able to awaken the legendary beast of the sea, Lugia, according to acient writing. The man starts the search off with the nearest titan. The titan of fire was the nearest. So he went off to Fire Island.</p>
+      <p>When the man reached his destination, ice bombs fired from the flying machine hit the island, causing it to freeze over. The titan of fire, Moltres, flies out from inside the cave and attempts to fight off the bombs with its Flamethrower. After awhile, Moltres gets exhausted. Two circles form a weird barrier and Moltres is now captured. Now the man has 2 more to go to awaken the legendary beast of the sea, Lugia.</p>
+      <p>Somewhere off in a different location, Ash, Misty, and Tracey are in a boat heading to the next Orange Island. It was quite a lovely day, so they all let their Pokemon out to enjoy it. Not too far off, Team Rocket is in a Magikarp submarine following the boat. After a short period of time, the sky begins to darken and schools of Magikarp appear from the water, leading Team Rocket off course. They eventually gain control of it again, but end up crashing into a huge stone rock, the submarine exploding. The gang recall their Pokemon quickly. After the storm died down a bit, they pull ashore to an unknown island.</p>
+      <p>Meanwhile in Pallet Town, Professor Oak stops to greet Ash's mother, Delilea, while riding by on his bike. He comments on how nice the weather is. After he said that, it began to rain. Mimey, Delilea's Mr. Mime, quickly runs inside to get an umbrella for Delilea and itself. The rain stops and a bunch of Diglett and Pidgey pass by the three hurringly. Snow shortly begins to fall. The Professor and Delilea are both very confused as it is summer; way too warm for snow. The Professor knows that something is wrong and that the Pokemon can sense it as well.</p>
+      <p>The group slowly makes their way out of the boat. As they turn around, they face people with weird masks, spears, and sticks in front of them. The girl driving the boat calls out to a girl named Cathy. A girl removes her mask and greets them. After a short chat, Cathy asks who the boy next to his friend was. The girl that drove the boat replies that he's Ash Ketchum. Cathy points to a girl nearby, whom is her sister, Melody. Melody thinks the tradition is stupid, so that's why she's not in costume. Ash mentions that he's a Pokemon trainer, and everone starts to celebrate. Melody walks down to where Ash is and gives him a kiss on the cheek. Misty then becomes enraged after she'd done that. Melody asks Misty of she's Ash's sister. Misty replies with a no. Melody then assumes that she's Ash's girlfriend. Misty again replies with a no. The group then are led into the city.</p>
+      <p>Ash, Misty, and Tracey sit around a table where, in the center, there's a huge variety of fruits for them. Shortly, Melody appears on stage playing a lovely song on her ocarina. When she was done, she runs up to Ash and explains a task he is to do. He must firstly collect the treasures from Fire Island, Lightening Island, and Ice Island. After collected, he must then head towards a special place where he is to tame the three legendary birds of the islands. Melody tells him it's quite a complicated task and that he'll start tomorrow. Ash insisted on doing it right away, though. The girl who drove the boat tells Ash that she's ready. For some odd reason, Pikachu takes Ash's hat and heads towards the boat. Ash obviously follows. The boat driver comes up and asks if Ash is ready to go. Ash replies with a yes. They then head off. Team Rocket are nearby trying to pedal with all the strength they had with what was left of their submarine. The boat Ash was on zooms quickly by them, so they were thrown back into the water. Shortly, rain begins to fall as the sky grows dark.</p>
+      <p>Melody watches as the storm picks up. She then worries that maybe she sent Ash off at a bad time. Melody decides to take her boat and head after them, Misty and Tracey following quickly behind. Melody notes that Misty is following and asks why she wants to save her boyfriend. Misty replies angrily that he's not her boyfriend; just a boy that's a friend. Tracey catches up and asks if they're refering to him. They soon arrive at the boat. Team Rocket sneaks into the back and hide under the covers, still awaiting their chance to catch Pikachu.</p>
+      <p>Back at the ship, the man stares at his prized Moltres. The computer informs him that Zapdos is near and is heading towards Fire Island.<br>
+      On a news report, they describe that, somehow, a powerful current located in the Orange Islands has caused the strange weather patterns. Pokemon from everywhere are on the move. When Ash's mother hears about the happenings, she gets quite worried. Professor Oak recieves a call from Professor Ivy. While Brock is running around in the backround, Ivy tells that the Pokemon around there are acting strange.</p>
+      <p>Later on, the weather had gotten a bit nicer, but the waves at sea are still quite rough. The boat is pretty much thrown ashore on the island. Pikachu quickly leaps out and leads Ash up a set of stairs, leaving the boat driver behind.<br>
+      Melody, in her boat with the other group, explains that she had been around boats all her life and that they shouldn't be scared. Misty explains that she grew up in a water Pokemon gym, so she never got scared of the waves. In a few seconds, a wave caught them, and the boat is throw forward. Everyone hangs on, but Team Rocket flies out.</p>
+      <p>The boat lands on a rock on the island. The boat driver notices Melody and is a bit surprised to see her there. Melody asks where Ash is. The boat driver explains to her what had happened. They all felt that they should head after him right away. A strong wind picks up, almost knocking the boat over. Melody pulls a lever to bring up a sail. The wind started to blow them up the stairs.<br>
+      Meanwhile, Ash finally made it to the top and sees a shrine in front of him. Inside, there is a red orb that contains fire. Ash attempts to pull it out. After a little struggling, it came out. Team Rocket then suddenly appears, starting their motto. Ash interrupts them and says that he's in the middle of doing an important task. They didn't really care. They just wanted Pikachu. Melody's boat suddenly flies up and Team Rocket is nearly crushes.</p>
+      <p>Zapdos flies down to the island. As lightening begins to appear, everyone takes cover. Pikachu gets up on the boat and fires a small lightening bolt at Zapdos. Everyone was a bit confused, so Meowth explains that Pikachu is trying to communicate with Zapdos. He's asking what Zapdos is doing on Fire Island. Zapdos answers back saying that he would take over the island because Moltres isn't there anymore. Zapdos then lets out a powerful amount of electricity everywhere. After a few moments though, it becomes absorbed into the sky. The flying ship the strange man is flying in comes into view, absorbing Zapdos's power. When its energy was almost drained, it began to attack the strange ship. Square rings are fired and almost immediatly formed a barrier around Zapdos. Another set of rings accidentally gets the boat and everyone else as well.</p>
+      <p>The man now only needs Articuno. The computer informs him that Zapdos was captured as well as something else. He heads over to where Moltres and Zapdos are and sees the gang and Team Rocket. The man approaches them, and after Ash notices the legendary birds, he demands that they be set free. The man introduces himself saying he is a collector or rare things. A small agruement begins to stir, and shortly after, he released the gang and Team Rocket from the cage. The man then just walks off.</p>
+      <p>Professor Oak, Professor Ivy, Ash's mother, and a news crew are in a helicopter heading towards the Orange Islands. Being interviewed, Oak creates a chart explaining that the legendary birds help to maintain the control of weather. If the flow is disrupted(by being captured, ect.), odd things begin to happen. It also effects the Pokemon's behavior. It was currently snowing; Articuno was not yet captured. The news reporter, after noticing Mrs. Ketchum, asks who she is. Mrs. Ketchum tells who she is and explains that her son had gone to the Orange Islands and that she might never see him again.</p>
+      <p>Back at the ship, Melody discovered an ancient tablet of some sort. Everyone listened as she read it out loud. It said something relative to not disturbing the titans of Fire, Lightening, and Ice, or the great beast of the sea will awaken. The legend was coming true.<br>
+      Ash was a bit worried of what might happen if Moltres and Zapdos weren't freed. To start off, Pikachu started shocking Moltres's cage. Ash let out Charizard, Bulbasaur, and Squirtle to help out. Team Rocket used Weezing and Arbok to try and break Zapdos's cage, though they failed. Moltres's cage was destroyed in a short time. Moltres uses a powerful Flamethrower, and soon Zapdos is freed. The birds then began to fly around trying to destroy the ship. After a short time, the ship had no choice but to land.</p>
+      <p>The gang and Team Rocket started to run out of the ship in fear. When the ship finally crashed, everyone dove for cover. An orb rolls in front of Ash. Ash grabs the orb and looks at it. Inside it contained lightening. Everyone looks up and sees the three legendary birds destroying the Earth slowly, but surely. To avoid getting hurt, the gang jump into a boat. A large wave hits them, and they fall down a huge waterfall. And, strangely, a small tornado of water rises and the group is saved from drowning. Melody hears a familiar sound coming from the water, although she can't remember what it was.<br>
+      Jesse and James found an small safety boat and a propellor. Before they had gotten into it, a blast of water shoots up, causing everyone to shoot off in different directions. Team Rocket got sent off to the mountains; the gang land on an island where a Slowking stood there, waiting. The Slowking looks at Ash, and points to where he should put the treasures, which was some kind of shrine-box. Ash asks how he can talk, but Pikachu started running to the shrine-box, and Ash obviously followed, so the question was never answered. Ash ran up the steps towards it, and placed the orbs in the correct spots. Slowking comments that he's one short. Suddenly, the three legendary birds started fightening near the island. Ash runs near to where it is happening, and yells at them to stop. The three birds fired their attacks, but the tornado of water rises up again, and their attacks failed. The tornado stops, and Lugia becomes visible. He begins to sound off the noise Melody had heard not that long ago. She then realizes that her ocarina makes the same noise as Lugia. Lugia then begins to fight with the legendary birds. The strange man fires rings at Lugia, though they miss him completely. The legendary birds were too much for Lugia, and soon he was shot down into the water.</p>
+      <p>In the helicopter, Professor Oak, Professor Ivy, and Mrs. Ketchum all look outside the windows and see over a million Pokemon outside. Professor Ivy says that Ash is not the only one in danger. The whole world is. She says that the Pokemon are here because they feel they have a need to do something, 'though they are unsure of what.</p>
+      <p>Lugia is the world's only hope. Slowking reads what the stone tablet says out loud. When everything has happened, the world will soon turn to ash. Ash was the chosen one. Ash was a bit shocked after he heard it. Slowking says that Ash must collect the last treasure to stop the world from being destroyed. Melody plays her ocarina, and Lugia rises from the sea, fully restored. Lugia starts speaking, telling Ash that he must collect the last treasure since he is the chosen one. Lugia said he'd help out on the journey. Pikachu, and Ash's other Pokemon also wanted to help out too. After a short cry of mixed emotions, Ash begins the last part of his journey.</p>
+      <p>Ash begins his journey by stumbling a bit in the snow. Ash sees Melody's boat nearby, and with a little help, he was able to use some of the pieces as a sled. Charizard, Bulbasaur, and Squirtle lead the way.<br>
+      Meanwhile, Team Rocket have a strange feeling that maybe they should be good guys for once. A helicopter crashes nearby, and they dedcide to use a propellor to help them.</p>
+      <p>The legendary birds start to fire their attacks at Ash. Luckily, Lugia was following Ash from behind. Lugia flies in the way of the attacks using a barrier, so they can't harm Ash. Even so, Zapdos was able to fire a lightening bolt in front of Ash, and everyone went out of control. Ash recalls his Pokemon as they have no strength left. Ash almost loses hope until he sees Team Rocket heading towards him in the propelled safety boat. They do their whole motto and ask Ash to jump in the boat with them. Ash was a bit confused on why they were helping him. While they head off, they explain that when the world ends, so does evil, so therefor, if they somehow survived the whole mess, there would be no one to steal from.</p>
+      <p>The legendary birds begin to attack the boat, and Team Rocket dodges them. They head into a cave and finally reach the top of the mountain. They stop, and Ash runs over to a shrine where the final treasure is and takes it. Overhead, Moltres and Zapdos attack Articuno. Articuno soon gets knocked to the ground, destroying the area and boat. Everyone starts to run off. Lugia flies by Ash, and Ash jumps on Lugia's neck. Before Lugia starts to fly away, Team Rocket grab on to Lugia's leg. After a while, Team Rocket start to think that maybe they are slowing Lugia down. They decide that to help save the world, they must let go of Lugia's leg. After a count of three, they let go. Ash shouts at them, asking what they were doing, but they had already let go of Lugia's leg then. INstead of falling and dying, they land in icy ocean surrounded by many Pokemon.</p>
+      <p>Ash sees the island up ahead. Their journey is almost over. Alhough, unfortunately, Lugia gets caught in the rings the man had fired. Lugia uses hyper beam and aims at the man's ship, destroying it entirely. Moltres and Zapdos are nearby, so Lugia fires another hyper beam at them, and they are knocked out. Lugia barely has any energy left after this, so he falls into the water below. Pikachu sees Ash nearby, unconscious. Everyone on the island wants to help. Melody tells Misty to hold the ocarina, but Misty shakes her head and volounteers to rescue Ash. Misty swims off and retrieves Ash. Once Ash is back on the island, Misty and everyone make sure Ash is okay. Ash slowly opens his eyes. He tries to get up, Tracey offering to help him. Ash refuses and says that this is something he must do on his own. He slowly walks towards the shrine, and up the stairs. Ash places the last treasure inside. Green liquid starts flowing out from the pedestal. Melody starts to play Lugia's song on her ocarina. The legendary birds awaken and start to fly up in the sky. Everything begins to clear, and slowly turns back to normal. Lugia rises from the water and flies over to where the group is. Landing, he tells Ash to get on. Ash does so, and Lugia takes off into the air. During the rest of the tune, the legendary birds and Lugia fly in the air together.</p>
+      <p>When the tune ends, all the Pokemon start to leave. Lugia flies back to where the group is, and lets Ash dismount before leaving and everyong says their goodbyes. Lugia says goodbye to the chosen one, and dives into the water. Ash's Mom runs up to Ash and hugs him. Ash is a bit shocked to see that she, along with professor Oak and Ivy, are there. Mrs. Ketchum was worried about her son, and gives Ash a short lecture. Misty explains that it was Ash's duty to save the world. Mrs. Ketchum said that Ash was the whole world to her and she could've lost him. She tells him to try and save the world a little closer to home. Professor Oak was eager to tell other researches about this. He runs off telling professor Ivy and Mrs. Ketchum to come along.</p>
+      <p>Later that night, the weird man walks around in the debris of his ship. On the ground, he found what had started his collection; the Ancient Mew card.<br>
+      Team Rocket crawls up to the island that Slowking is on. They complain that no one saw them being heros. Slowking greets them, and tells them that many people had, and that they are in fact, watching them right now. Team Rocket looks at the screen, getting their hopes up. However, if the boss ever saw this, that'd be bad. Then they start goingover a few other things, saying it's either good or bad. Then it starts to zoom out and the ending credits start.</p>
+      <p align="left"> Written by: <b>ArticunoIce</b><img src="images/recovered/artyminoraava5un.gif"><br>
+      </p>
+      <p class="title" align="center"><b>Images</b></p>
+      <center>
+        <img src="images/movies/the-power-of-one-1.jpg"><br>
+        <p><font face="Times New Roman"><i>The legendary beast, Lugia.<br>
+        <br>
+        <img src="images/movies/the-power-of-one-2.jpg"><br>
+        The gang finally attempted to break the barrier, releasing Moltres.<br>
+        <br>
+        <img src="images/movies/the-power-of-one-3.jpg"><br>
+        The three legendary birds.<br>
+        <br>
+        <img src="images/movies/the-power-of-one-4.jpg"><br>
+        Ash with the Ice Sphere. </i></font></p><font face="Times New Roman"><i>
+        <p align="center"><font face="Times New Roman"><b>Images copyright Warner Bros. Pictures 2000. 4Kids Entertainment</b></font></p><font face="Times New Roman"> </font></i></font>
+      </center>
+      <!--do not edit below -->
+    </div>
+    <!-- restored-archive badge (added 2026) -->
+    <div style="position:fixed;right:6px;bottom:6px;z-index:99;font:11px Verdana,sans-serif;background:#fffbe0;border:1px solid #4067FF;border-radius:6px;padding:4px 8px;opacity:.92">
+      Restored archive of the old Pikachu's Hideaway (2005–2007) · <a href="../index.html" style="color:#4067FF">go to v6.0</a>
+    </div>
+  </body>
+</html>
