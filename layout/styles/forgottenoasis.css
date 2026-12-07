@@ -130,6 +130,15 @@ img.smiley { vertical-align: middle; }
 .lb-overlay button { position: absolute; background: none; border: 0; color: #fff; font-size: 20px; cursor: pointer; padding: 12px; }
 .lb-prev { left: 10px; top: 50%; } .lb-next { right: 10px; top: 50%; } .lb-close { right: 10px; top: 10px; font-size: 32px !important; }
 
+/* Real headings and label/value lists (About Me page, 2026).
+   h1/h2 keep the look of the old p.title/p.title2 lines; a dl.facts row looks
+   like the old "<b>Label:</b> value" paragraph. */
+h1.title, h2.title2 { margin: 1em 0; }
+dl.facts { margin: 1em 0; }
+dl.facts > div { margin: 1em 0; }
+dl.facts dt { display: inline; font-weight: bold; }
+dl.facts dd { display: inline; margin: 0; }
+
 /* Phones and small windows: stack the columns instead of a fixed 1023px page */
 @media (max-width: 1040px) {
   #layout, #container { width: 100%; }
