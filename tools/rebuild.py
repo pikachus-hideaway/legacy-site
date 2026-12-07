@@ -349,7 +349,8 @@ MENU = [
                            ('dualbootlinux.php', 'Dual Boot Vista/Linux'), ('linux101.php', 'Linux 101'),
                            ('linuxterminology.php', 'Linux Terminology'), ('mac101.php', 'Mac 101'),
                            ('rmdualbootconfig.php', 'Removing Dual Boot'), ('webmastertips.php', 'Webmaster Tips')]),
-    ('Archives', [('old-ph/index.html', 'Old Pikachu&#x27;s Hideaway (2005&ndash;2007)')]),
+    ('Archives', [('old-ph/index.html', 'Old Pikachu&#x27;s Hideaway (2005&ndash;2007)'),
+                  ('old-ph/2004/index.html', 'The First Site (2004)')]),
 ]
 
 MARQUEE = ("Hello and welcome to Pikachu's Hideaway! &nbsp;&#9733;&nbsp; Pikachu's Hideaway was developed on a "
@@ -674,23 +675,3 @@ json.dump({'pages': pages, 'news_posts': nposts,
            'wayback_hosts': sorted(LOG['wayback'])},
           open('/tmp/scripts/build_log.json', 'w'), indent=1, ensure_ascii=False)
 print('pages', pages, 'posts', nposts, 'missing', len(LOG['missing']), 'placeholders', len(LOG['placeholders']), 'php_left', len(LOG['php_left']))
-
-# ---------------------------------------------------------------- link to the restored Old PH (2005-2007), which lives in old-ph/
-_sh = os.path.join(OUT, 'sitehistory.html')
-_s = open(_sh, encoding='utf-8').read()
-_anchor = 'I donated the site\'s content to <a href="https://web.archive.org/web/2010/http://www.pichusworld.net">Pichu\'s World</a>.</P>'
-if _anchor in _s and 'old-ph/index.html' not in _s:
-    _s = _s.replace(_anchor, _anchor + '\n<p style="border:1px dashed #9db4ff;padding:6px 10px"><b>2026:</b> the old site from these years has been '
-                    'restored too. <a href="old-ph/index.html">Visit the old Pikachu\'s Hideaway (2005&ndash;2007)</a>.</p>', 1)
-    open(_sh, 'w', encoding='utf-8').write(_s)
-else:
-    print('WARNING: could not add the Old PH link to sitehistory.html')
-
-# the first Pikachu's Hideaway (June 2004), restored in old-ph/2004/: linked only from Site History, not the menu
-_s = open(_sh, encoding='utf-8').read()
-_anchor = "made my own tables layout in August 2004. This marked Pikachu's Hideaway version 2.0, and where things really started picking up.\n</P>"
-if _anchor in _s and 'old-ph/2004/' not in _s:
-    _s = _s.replace(_anchor, _anchor + '\n' + '<P>Believe it or not, a few pages of that very first version from June 2004 (black background, Freewebs and all) survived on the Wayback Machine, so I\'ve restored them. I\'m not exactly proud of it, so be gentle. If you\'re curious, <a href="old-ph/2004/index.html">take a peek at the 2004 Pikachu\'s Hideaway</a>.</P>', 1)
-    open(_sh, 'w', encoding='utf-8').write(_s)
-else:
-    print('WARNING: could not add the 2004 site link to sitehistory.html')
