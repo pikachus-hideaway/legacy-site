@@ -10,8 +10,8 @@ or `home.html` (the main page with the news) in any browser.
 
 ## What changed from the 2010 original
 
-- The PHP pages are now plain HTML. The shared menu, sidebar and footer are copied into every page
-  (see "Changing the menu, sidebar or footer" below).
+- The PHP pages are now plain HTML. The shared menu, sidebar and footer come from one script,
+  `layout/shared.js` (see "Changing the menu, sidebar or footer" below).
 - Pages are sorted into folders (`games/`, `pokemon-101/`, `fan-submissions/`, `fun-stuff/`, `it-help/`)
   and every link was updated to match.
 - Text was converted to UTF-8 so "Pokémon" shows up correctly.
@@ -35,23 +35,17 @@ the Diamond/Pearl TM/HM list and the Latios/Latias page.
 
 ## Changing the menu, sidebar or footer
 
-The left menu, the affiliates sidebar, the footer and the scrolling marquee each live in one file
-in `layout/shared/` (`menu.html`, `sidebar.html`, `footer.html`, `marquee.html`).
-Every 6.0 page has a copy of them between `<!-- BEGIN shared/... -->` and `<!-- END shared/... -->` markers.
+The left menu, the affiliates sidebar, the footer and the scrolling marquee are the same on
+every 6.0 page, so they live in one file: `layout/shared.js`. Each page has empty spots for them,
+and that script fills them in when the page opens.
 
-1. Edit the file in `layout/shared/`. Write links as if the page were in the top folder
-   (for example `games/natures.html`); the script adds `../` for pages in subfolders.
-2. From the repo root, run:
+To change one, edit the HTML between the backticks in `layout/shared.js` and save. That's it:
+every page shows the change the next time it's opened (refresh if it's already open).
+Write links as if the page were in the top folder (for example `games/natures.html`);
+the script fixes them for pages in subfolders.
 
-   ```
-   py -I tools/update_nav.py
-   ```
-
-   It rewrites the marked sections in every page and says how many pages it updated.
-   Don't edit inside the markers on a page itself: the next run overwrites it.
-
-A new page gets the menu by adding the two marker lines (nothing between them) and running the script.
-`tools/check_site.py` warns if any page is out of date.
+A new page needs the empty spots and the two script lines from the bottom of any existing page.
+Visitors with JavaScript turned off see a link to the home page instead of the menu.
 
 ## Old Pikachu's Hideaway (2005-2007)
 

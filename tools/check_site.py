@@ -13,18 +13,21 @@ archive/, and reports:
   (d) byte-identical duplicates (same git blob hash)
   (e) served paths with uppercase, spaces, underscores, brackets or %
   (f) pages no other page links to (for information only)
-  (g) pages whose shared menu, sidebar, footer or marquee is out of date
-      (fix with: py -I tools/update_nav.py)
 
-Exit code is 1 if (a), (b) or (g) has anything in it, otherwise 0.
+Links inside layout/shared.js (the menu, sidebar, footer and marquee every
+page loads) are checked as if they were on a page in the top folder, which is
+how that script reads them.
+
+Exit code is 1 if (a) or (b) has anything in it, otherwise 0.
 """
 import collections, html, os, posixpath, re, subprocess, sys, urllib.parse
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
-SKIP_TOP = ('tools/', 'archive/', 'layout/shared/')  # shared/ parts are checked inside the pages
+SKIP_TOP = ('tools/', 'archive/')
 SCAN_EXT = ('.html', '.htm', '.css', '.js')
+SHARED_JS = 'layout/shared.js'
 ASSET_EXT = ('.png', '.jpg', '.jpeg', '.gif', '.bmp', '.svg', '.ico', '.webp',
              '.css', '.js', '.woff', '.woff2', '.ttf', '.otf', '.eot',
              '.zip', '.doc', '.docx', '.pdf', '.mid', '.wav', '.mp3', '.swf')
@@ -171,6 +174,10 @@ def scan_site():
         elif low.endswith('.css'):
             for r in refs_in_css(text):
                 check(p, posixpath.dirname(p), r)
+        elif p == SHARED_JS:
+            # The shared menu/sidebar/footer: HTML in JS, links written from the top folder.
+            for base_dir, r in refs_in_html('shared.html', text):
+                check(p, base_dir, r)
         else:
             js_refs[p] = list(refs_in_js(text))
     # Filenames in an external .js resolve against the page that loads it.
@@ -224,20 +231,9 @@ def main():
     for p in orphans:
         print('    ' + p)
 
-    nav = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'update_nav.py'), '--check'],
-                         capture_output=True, text=True, encoding='utf-8')
-    stale = [l for l in nav.stdout.splitlines() if l.startswith(('out of date: ', 'PROBLEM: '))]
-    if nav.returncode and not stale:
-        stale = ['update_nav.py failed: ' + (nav.stderr.strip().splitlines() or ['no output'])[-1]]
-    print('\n(g) pages with an out-of-date menu/sidebar/footer/marquee: %d' % len(stale))
-    for l in stale:
-        print('    ' + l)
-    if stale:
-        print('    fix with: py -I tools/update_nav.py')
-
-    print('\nSUMMARY: broken=%d case=%d unused=%d duplicate-sets=%d odd-names=%d orphan-pages=%d out-of-date-pages=%d'
-          % (len(set(broken)), len(set(case)), len(unused), len(dups), len(odd), len(orphans), len(stale)))
-    return 1 if broken or case or stale else 0
+    print('\nSUMMARY: broken=%d case=%d unused=%d duplicate-sets=%d odd-names=%d orphan-pages=%d'
+          % (len(set(broken)), len(set(case)), len(unused), len(dups), len(odd), len(orphans)))
+    return 1 if broken or case else 0
 
 
 if __name__ == '__main__':
