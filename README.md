@@ -28,3 +28,6 @@ Pages linked from the old site whose files didn't survive go to `missing-page.ht
 the Diamond/Pearl TM/HM list and the Latios/Latias page.
 
 `tools/rebuild.py` is the script that produced this from the original PHP files.
+
+`old-ph/2004/` holds the first version of the site (June 2004), recovered from the Wayback Machine
+(built by `tools/build_2004.py` from the raw captures in `tools/wayback-2004/`).
